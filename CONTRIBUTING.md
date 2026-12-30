@@ -7,7 +7,7 @@ below let you build, test and check just that one. Architecture and rules:
 ## Setup
 
 ```bash
-git clone git@github.com:hakistack/ng-daisyui.git hakistack && cd hakistack
+git clone git@github.com:hakistack/prism.git && cd prism
 npm ci                 # one install: toolchain, both libraries, and the demo-v4 workspace (Tailwind 3 / daisyUI 4)
 ```
 

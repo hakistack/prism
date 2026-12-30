@@ -11,7 +11,7 @@ Why it looks like this: [ADRs](adr/README.md). How we got here: [audit](../audit
 ## 1. Layout
 
 ```
-hakistack/ (repo; currently github.com/hakistack/ng-daisyui — rename prepared, see migration plan §4)
+prism/ (repo github.com/hakistack/prism, formerly hakistack/ng-daisyui — see migration plan §4)
 ├── packages/                      published libraries, one folder per npm package (ADR-0012)
 │   ├── ng-daisyui/                PRODUCT  @hakistack/ng-daisyui — Angular UI library (+ Tailwind plugin, themes, schematics)
 │   ├── i18n/                      PRODUCT  @hakistack/i18n — Transloco-based i18n (runtime, /engine, CLI, schematics)

@@ -155,5 +155,5 @@ export class ApiManifestService {
 
 /** GitHub link for a manifest source ref. */
 export function sourceUrl(path: string, line: number): string {
-  return `https://github.com/hakistack/ng-daisyui/blob/main/${path}#L${line}`;
+  return `https://github.com/hakistack/prism/blob/main/${path}#L${line}`;
 }

@@ -1716,7 +1716,7 @@ export const API_SYMBOLS: readonly ApiSymbol[] = [
   "deprecated": false,
   "source": {
    "path": "packages/ng-daisyui/src/lib/types/base-pipes.type.ts",
-   "line": 14
+   "line": 25
   },
   "typeText": "{ readonly date: typeof DatePipe; readonly uppercase: typeof UpperCasePipe; readonly lowercase: typeof LowerCasePipe; readonly titlecase: typeof TitleCasePipe; readonly currency: typeof CurrencyPipe; readonly number: typeof DecimalPipe; readonly percent: typeof PercentPipe; readonly json: typeof JsonPipe; readonly keyvalue: typeof KeyValuePipe; }"
  },
@@ -1729,7 +1729,7 @@ export const API_SYMBOLS: readonly ApiSymbol[] = [
   "deprecated": false,
   "source": {
    "path": "packages/ng-daisyui/src/lib/types/base-pipes.type.ts",
-   "line": 27
+   "line": 38
   },
   "typeText": "keyof typeof BUILTIN_PIPE_REGISTRY"
  },
@@ -3586,7 +3586,7 @@ export const API_SYMBOLS: readonly ApiSymbol[] = [
   "deprecated": false,
   "source": {
    "path": "packages/ng-daisyui/src/lib/types/base-pipes.type.ts",
-   "line": 59
+   "line": 70
   },
   "typeText": "| CurrencyCode | { currencyCode?: CurrencyCode; display?: 'code' | 'symbol' | 'symbol-narrow'; digitsInfo?: string; locale?: string; }"
  },
@@ -5667,7 +5667,7 @@ export const API_SYMBOLS: readonly ApiSymbol[] = [
   "deprecated": false,
   "source": {
    "path": "packages/ng-daisyui/src/lib/types/base-pipes.type.ts",
-   "line": 50
+   "line": 61
   },
   "typeText": "| DateFormatString | { format?: DateFormatString; timezone?: string; locale?: string; }"
  },
@@ -9644,7 +9644,7 @@ export const API_SYMBOLS: readonly ApiSymbol[] = [
   "deprecated": false,
   "source": {
    "path": "packages/ng-daisyui/src/lib/types/base-pipes.type.ts",
-   "line": 142
+   "line": 153
   },
   "typeText": "{ readonly date: (options?: DatePipeOptions) => BuiltinFormatter<\"date\">; readonly uppercase: () => BuiltinFormatter<\"uppercase\">; readonly lowercase: () => BuiltinFormatter<\"lowercase\">; readonly titlecase: () => BuiltinFormatter<\"titlecase\">; readonly currency: (options?: CurrencyPipeOptions) => BuiltinFormatter<\"currency\">; readonly number: (options?: NumberPipeOptions) => BuiltinFormatter<\"number\">; readonly percent: (options?: PercentPipeOptions) => BuiltinFormatter<\"percent\">; readonly json: (options?: JsonPipeOptions) => BuiltinFormatter<\"json\">; readonly keyvalue: (options?: KeyValueP…"
  },
@@ -14272,7 +14272,7 @@ export const API_SYMBOLS: readonly ApiSymbol[] = [
   "deprecated": false,
   "source": {
    "path": "packages/ng-daisyui/src/lib/types/base-pipes.type.ts",
-   "line": 69
+   "line": 80
   },
   "members": [
    {
@@ -19496,7 +19496,7 @@ export const API_SYMBOLS: readonly ApiSymbol[] = [
   "deprecated": false,
   "source": {
    "path": "packages/ng-daisyui/src/lib/types/base-pipes.type.ts",
-   "line": 75
+   "line": 86
   },
   "members": [
    {
@@ -19545,7 +19545,7 @@ export const API_SYMBOLS: readonly ApiSymbol[] = [
   "deprecated": false,
   "source": {
    "path": "packages/ng-daisyui/src/lib/types/base-pipes.type.ts",
-   "line": 125
+   "line": 136
   },
   "typeText": "BuiltinFormatter<BuiltinPipeName>"
  },
@@ -19558,7 +19558,7 @@ export const API_SYMBOLS: readonly ApiSymbol[] = [
   "deprecated": false,
   "source": {
    "path": "packages/ng-daisyui/src/lib/types/base-pipes.type.ts",
-   "line": 169
+   "line": 180
   },
   "typeText": "Record<string, Type<PipeTransform>>"
  },

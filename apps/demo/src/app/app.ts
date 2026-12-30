@@ -180,7 +180,7 @@ const PALETTE_LABELS: Record<DocsLocale, CommandPaletteLabels> = {
                 </select>
               </label>
               <a
-                href="https://github.com/hakistack/ng-daisyui"
+                href="https://github.com/hakistack/prism"
                 class="btn btn-ghost btn-sm hidden md:inline-flex font-normal"
                 target="_blank"
                 rel="noopener noreferrer"

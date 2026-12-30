@@ -29,7 +29,7 @@ version    = "0.1.0"
 edition    = "2024"
 license    = "MIT"
 authors    = ["Hakistack contributors"]
-repository = "https://github.com/hakistack/ng-daisyui"
+repository = "https://github.com/hakistack/prism"
 publish    = false
 
 [workspace.dependencies]

@@ -6,12 +6,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hakistack/ng-daisyui.git",
+    "url": "git+https://github.com/hakistack/prism.git",
     "directory": "packages/ng-daisyui"
   },
-  "homepage": "https://github.com/hakistack/ng-daisyui/tree/main/packages/ng-daisyui#readme",
+  "homepage": "https://github.com/hakistack/prism/tree/main/packages/ng-daisyui#readme",
   "bugs": {
-    "url": "https://github.com/hakistack/ng-daisyui/issues"
+    "url": "https://github.com/hakistack/prism/issues"
   },
   "publishConfig": {
     "access": "public"
