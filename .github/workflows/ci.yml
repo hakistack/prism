@@ -24,6 +24,7 @@ jobs:
       ui: ${{ steps.filter.outputs.ui == 'true' || steps.filter.outputs.shared == 'true' || github.event_name == 'push' }}
       i18n: ${{ steps.filter.outputs.i18n == 'true' || steps.filter.outputs.shared == 'true' || github.event_name == 'push' }}
       formspec: ${{ steps.filter.outputs.formspec == 'true' || steps.filter.outputs.shared == 'true' || github.event_name == 'push' }}
+      solid: ${{ steps.filter.outputs.solid == 'true' || steps.filter.outputs.shared == 'true' || github.event_name == 'push' }}
       docs: ${{ steps.filter.outputs.docs == 'true' || steps.filter.outputs.ui == 'true' || steps.filter.outputs.shared == 'true' || github.event_name == 'push' }}
       engine: ${{ steps.filter.outputs.engine == 'true' || steps.filter.outputs.shared == 'true' || github.event_name == 'push' }}
       libheif: ${{ steps.filter.outputs.libheif == 'true' || github.event_name == 'push' }}
@@ -43,7 +44,7 @@ jobs:
               - '.github/workflows/**'
               - 'scripts/workspace/**'
             ui:
-              - 'projects/hakistack/ng-daisyui/**'
+              - 'packages/ng-daisyui/**'
               - 'tests/consumer-smoke/**'
               - 'scripts/build-lib-css.mjs'
               - 'scripts/lib-css.config.mjs'
@@ -52,20 +53,25 @@ jobs:
               - 'scripts/build-pdfium-worker.mjs'
               - 'scripts/consumer-smoke.mjs'
             i18n:
-              - 'projects/hakistack/i18n/**'
+              - 'packages/i18n/**'
               - 'tests/consumer-smoke-i18n/**'
               - 'scripts/build-i18n-*.mjs'
               - 'scripts/consumer-smoke.mjs'
             formspec:
-              - 'projects/hakistack/formspec/**'
-              - 'projects/hakistack/formspec-angular/**'
+              - 'packages/formspec/**'
+              - 'packages/formspec-angular/**'
               - 'scripts/build-formspec.mjs'
               - 'scripts/consumer-smoke-formspec.mjs'
               - 'hakistack-engine/crates/formspec-*/**'
+            solid:
+              - 'packages/solid-daisyui/**'
+              - 'tests/consumer-smoke-solid/**'
+              - 'scripts/build-solid.mjs'
+              - 'scripts/consumer-smoke-solid.mjs'
             docs:
-              - 'projects/demo/**'
-              - 'projects/demo-v4/**'
-              - 'projects/shared-demos/**'
+              - 'apps/demo/**'
+              - 'apps/demo-v4/**'
+              - 'apps/shared-demos/**'
               - 'scripts/docs/**'
               - 'scripts/extract-api-docs.mjs'
               - 'scripts/check-doc*.mjs'
@@ -92,10 +98,11 @@ jobs:
 
       - uses: actions/cache/save@v4
         with:
-          # projects/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
+          # apps/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
           path: |
             node_modules
-            projects/demo-v4/node_modules
+            apps/demo-v4/node_modules
+            packages/solid-daisyui/node_modules
           key: node-modules-${{ hashFiles('package-lock.json') }}
 
   # Cheap and repo-wide: ESLint for both libraries + dependency boundaries + text contrast.
@@ -111,10 +118,11 @@ jobs:
 
       - uses: actions/cache/restore@v4
         with:
-          # projects/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
+          # apps/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
           path: |
             node_modules
-            projects/demo-v4/node_modules
+            apps/demo-v4/node_modules
+            packages/solid-daisyui/node_modules
           key: node-modules-${{ hashFiles('package-lock.json') }}
 
       # `ng lint` (ng-daisyui + i18n) followed by scripts/workspace/check-boundaries.mjs.
@@ -135,10 +143,11 @@ jobs:
 
       - uses: actions/cache/restore@v4
         with:
-          # projects/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
+          # apps/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
           path: |
             node_modules
-            projects/demo-v4/node_modules
+            apps/demo-v4/node_modules
+            packages/solid-daisyui/node_modules
           key: node-modules-${{ hashFiles('package-lock.json') }}
 
       - run: npm run test:ui
@@ -170,10 +179,11 @@ jobs:
 
       - uses: actions/cache/restore@v4
         with:
-          # projects/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
+          # apps/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
           path: |
             node_modules
-            projects/demo-v4/node_modules
+            apps/demo-v4/node_modules
+            packages/solid-daisyui/node_modules
           key: node-modules-${{ hashFiles('package-lock.json') }}
 
       - run: npm run test:i18n
@@ -199,7 +209,8 @@ jobs:
         with:
           path: |
             node_modules
-            projects/demo-v4/node_modules
+            apps/demo-v4/node_modules
+            packages/solid-daisyui/node_modules
           key: node-modules-${{ hashFiles('package-lock.json') }}
 
       - run: npm run typecheck:formspec
@@ -220,6 +231,32 @@ jobs:
       - run: npm run validate:formspec-angular
       - run: npm run test:consumer:formspec-angular
 
+  # @hakistack/solid-daisyui: its own npm workspace (Vite 8, Vitest 5, TypeScript 7 nested in packages/solid-daisyui).
+  solid:
+    needs: [changes, install]
+    if: needs.changes.outputs.solid == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            node_modules
+            apps/demo-v4/node_modules
+            packages/solid-daisyui/node_modules
+          key: node-modules-${{ hashFiles('package-lock.json') }}
+
+      - run: npm run typecheck:solid
+      - run: npm run test:solid
+      - run: npm run build:solid
+      - run: npm run validate:solid
+      - run: npm run test:consumer:solid
+
   docs:
     needs: [changes, install]
     if: needs.changes.outputs.docs == 'true'
@@ -233,10 +270,11 @@ jobs:
 
       - uses: actions/cache/restore@v4
         with:
-          # projects/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
+          # apps/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
           path: |
             node_modules
-            projects/demo-v4/node_modules
+            apps/demo-v4/node_modules
+            packages/solid-daisyui/node_modules
           key: node-modules-${{ hashFiles('package-lock.json') }}
 
       # API manifest up to date, every public symbol owned by a docs page, routes/links/translations valid.
@@ -259,10 +297,11 @@ jobs:
 
       - uses: actions/cache/restore@v4
         with:
-          # projects/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
+          # apps/demo-v4/node_modules: the npm workspace nests Tailwind 3 / daisyUI 4 there (styles-v4.css).
           path: |
             node_modules
-            projects/demo-v4/node_modules
+            apps/demo-v4/node_modules
+            packages/solid-daisyui/node_modules
           key: node-modules-${{ hashFiles('package-lock.json') }}
 
       - run: npx playwright install --with-deps chromium firefox webkit
@@ -359,14 +398,14 @@ jobs:
 
       - name: Report bundle size
         run: |
-          wasm=projects/hakistack/ng-daisyui/src/lib/wasm/libheif/libheif_wasm_bg.wasm
+          wasm=packages/ng-daisyui/src/lib/wasm/libheif/libheif_wasm_bg.wasm
           echo "::notice title=libheif WASM size::$(du -h "$wasm" | awk '{print $1}') raw, $(gzip -c "$wasm" | wc -c | numfmt --to=iec --suffix=B) gzip"
 
   # The one check to require in branch protection: fails if any job that ran failed or was cancelled.
   # Jobs skipped because their product did not change count as success. libheif is non-blocking.
   ci-ok:
     if: always()
-    needs: [changes, install, lint, ui, i18n, formspec, docs, e2e, rust]
+    needs: [changes, install, lint, ui, i18n, formspec, solid, docs, e2e, rust]
     runs-on: ubuntu-latest
     steps:
       - name: All required jobs passed or were skipped

@@ -19,7 +19,7 @@ console.log(`[vercel] copied demo → ${out}`);
 // --- demo-v4 (DaisyUI v4 / Tailwind v3) → /v4
 // The inner angular.json names the project "demo-v3", so output dir name reflects that.
 // Resolve the actual browser dir dynamically in case that naming ever changes.
-const v4DistRoot = join(root, 'projects/demo-v4/dist');
+const v4DistRoot = join(root, 'apps/demo-v4/dist');
 if (!existsSync(v4DistRoot)) {
   throw new Error(`Missing demo-v4 dist dir: ${v4DistRoot}`);
 }

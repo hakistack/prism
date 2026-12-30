@@ -51,7 +51,7 @@ const GLOBAL_PREFIXES = ['aria-', 'data-', 'attr.', 'class.', 'style.'];
  */
 export function checkDemoSnippets(root, symbols) {
   const checkSnippet = createSnippetChecker(symbols);
-  const dir = resolve(root, 'projects/shared-demos/demos');
+  const dir = resolve(root, 'apps/shared-demos/demos');
   const project = new Project({ skipAddingFilesFromTsConfig: true, compilerOptions: { allowJs: false } });
   const errors = [];
   let checked = 0;

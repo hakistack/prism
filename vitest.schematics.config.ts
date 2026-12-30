@@ -13,10 +13,6 @@ export default defineConfig({
   test: {
     name: 'schematics',
     environment: 'node',
-    include: [
-      'projects/hakistack/*/schematics/**/*.spec.ts',
-      'projects/hakistack/*/cli/**/*.spec.ts',
-      'projects/hakistack/*/engine/**/*.spec.ts',
-    ],
+    include: ['packages/*/schematics/**/*.spec.ts', 'packages/*/cli/**/*.spec.ts', 'packages/*/engine/**/*.spec.ts'],
   },
 });

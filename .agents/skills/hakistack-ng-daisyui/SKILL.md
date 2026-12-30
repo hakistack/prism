@@ -37,7 +37,7 @@ npm install @hakistack/ng-daisyui tailwindcss@^4 daisyui@^5 @angular/cdk @angula
 
 Runtime deps (`@lucide/angular`, `fuse.js`, `motion`, `libphonenumber-js`) install automatically. Icons use `@lucide/angular` directly. This is a **private package** (registry `https://hakistack-registry.fly.dev`).
 
-> Within THIS repo (the library workspace), the demo app imports the library source directly — run `npm start` / `npm run demo`. Demos in `projects/shared-demos/demos/*.component.ts` are the canonical usage examples.
+> Within THIS repo (the library workspace), the demo app imports the library source directly — run `npm start` / `npm run demo`. Demos in `apps/shared-demos/demos/*.component.ts` are the canonical usage examples.
 
 ## Component index → which reference to read
 

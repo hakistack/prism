@@ -1,6 +1,6 @@
 # ADR-0004 — Keep `projects/hakistack/*` and `hakistack-engine/`
 
-**Status:** Accepted (2026-11-17)
+**Status:** Superseded by [ADR-0012](0012-packages-apps-layout.md) (2026-12-22)
 
 ## Context
 A conventional layout (`apps/`, `packages/`, `engines/rust/`) was proposed as a starting point. Current layout:

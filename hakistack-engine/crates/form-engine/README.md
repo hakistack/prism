@@ -8,7 +8,7 @@
 > directives) stays in TS because it's wired into Angular's DI + change
 > detection and cannot be replaced.
 >
-> Companion to `table/RUST_ENGINE.md`, `pdf-viewer/RUST_ENGINE.md`. Same
+> Companion to `docs/architecture/rust-engine/table.md`, `docs/architecture/rust-engine/pdf-viewer-pdfjs-era.md`. Same
 > dual-layer pattern: state engine in Rust, framework adapter in TS.
 
 ---
@@ -283,13 +283,13 @@ objects to JS. `Value::eq` is a recursive byte compare on `Box<str>` /
 ## 7. Angular integration
 
 ```ts
-// projects/hakistack/ng-daisyui/src/lib/services/form/form-engine.service.ts
+// packages/ng-daisyui/src/lib/services/form/form-engine.service.ts
 @Injectable({ providedIn: 'root' })
 export class FormEngineService {
   async createForm(schema: FormSchema): Promise<FormEngineHandle> { … }
 }
 
-// projects/hakistack/ng-daisyui/src/lib/components/dynamic-form/
+// packages/ng-daisyui/src/lib/components/dynamic-form/
 //   dynamic-form.component.ts (changes only):
 //
 //   - On form init: build the schema, await engineService.createForm(),

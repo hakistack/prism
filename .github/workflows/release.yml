@@ -16,7 +16,7 @@ on:
       package:
         description: Package to publish
         type: choice
-        options: [ui, i18n]
+        options: [ui, i18n, formspec, formspec-angular, solid]
         required: true
       dry_run:
         description: Dry run (build, validate and `npm publish --dry-run`; nothing is uploaded)

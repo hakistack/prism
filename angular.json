@@ -5,22 +5,22 @@
     "packageManager": "npm",
     "analytics": false
   },
-  "newProjectRoot": "projects",
+  "newProjectRoot": "packages",
   "projects": {
     "@hakistack/i18n": {
       "projectType": "library",
-      "root": "projects/hakistack/i18n",
-      "sourceRoot": "projects/hakistack/i18n/src",
+      "root": "packages/i18n",
+      "sourceRoot": "packages/i18n/src",
       "prefix": "hk",
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
           "configurations": {
             "production": {
-              "tsConfig": "projects/hakistack/i18n/tsconfig.lib.prod.json"
+              "tsConfig": "packages/i18n/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/hakistack/i18n/tsconfig.lib.json"
+              "tsConfig": "packages/i18n/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
@@ -28,15 +28,15 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/hakistack/i18n/tsconfig.spec.json"
+            "tsConfig": "packages/i18n/tsconfig.spec.json"
           }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
             "lintFilePatterns": [
-              "projects/hakistack/i18n/**/*.ts",
-              "projects/hakistack/i18n/**/*.html"
+              "packages/i18n/**/*.ts",
+              "packages/i18n/**/*.html"
             ]
           }
         }
@@ -44,18 +44,18 @@
     },
     "@hakistack/ng-daisyui": {
       "projectType": "library",
-      "root": "projects/hakistack/ng-daisyui",
-      "sourceRoot": "projects/hakistack/ng-daisyui/src",
+      "root": "packages/ng-daisyui",
+      "sourceRoot": "packages/ng-daisyui/src",
       "prefix": "ui",
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
           "configurations": {
             "production": {
-              "tsConfig": "projects/hakistack/ng-daisyui/tsconfig.lib.prod.json"
+              "tsConfig": "packages/ng-daisyui/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/hakistack/ng-daisyui/tsconfig.lib.json"
+              "tsConfig": "packages/ng-daisyui/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
@@ -63,7 +63,7 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/hakistack/ng-daisyui/tsconfig.spec.json"
+            "tsConfig": "packages/ng-daisyui/tsconfig.spec.json"
           },
           "configurations": {
             "coverage": {
@@ -81,8 +81,8 @@
           "builder": "@angular-eslint/builder:lint",
           "options": {
             "lintFilePatterns": [
-              "projects/hakistack/ng-daisyui/**/*.ts",
-              "projects/hakistack/ng-daisyui/**/*.html"
+              "packages/ng-daisyui/**/*.ts",
+              "packages/ng-daisyui/**/*.html"
             ]
           }
         }
@@ -116,8 +116,8 @@
           "skipTests": true
         }
       },
-      "root": "projects/demo",
-      "sourceRoot": "projects/demo/src",
+      "root": "apps/demo",
+      "sourceRoot": "apps/demo/src",
       "prefix": "app",
       "architect": {
         "build": {
@@ -126,21 +126,21 @@
             "loader": {
               ".md": "text"
             },
-            "browser": "projects/demo/src/main.ts",
-            "tsConfig": "projects/demo/tsconfig.app.json",
+            "browser": "apps/demo/src/main.ts",
+            "tsConfig": "apps/demo/tsconfig.app.json",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/demo/public"
+                "input": "apps/demo/public"
               },
               {
                 "glob": "*.manifest.json",
-                "input": "projects/hakistack/formspec/examples",
+                "input": "packages/formspec/examples",
                 "output": "formspec-examples"
               }
             ],
             "styles": [
-              "projects/demo/src/styles.css"
+              "apps/demo/src/styles.css"
             ],
             "allowedCommonJsDependencies": [
               "sweetalert2"
@@ -186,21 +186,21 @@
     },
     "@hakistack/formspec-angular": {
       "projectType": "library",
-      "root": "projects/hakistack/formspec-angular",
-      "sourceRoot": "projects/hakistack/formspec-angular",
+      "root": "packages/formspec-angular",
+      "sourceRoot": "packages/formspec-angular",
       "prefix": "fs",
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
           "options": {
-            "project": "projects/hakistack/formspec-angular/ng-package.json"
+            "project": "packages/formspec-angular/ng-package.json"
           },
           "configurations": {
             "production": {
-              "tsConfig": "projects/hakistack/formspec-angular/tsconfig.lib.prod.json"
+              "tsConfig": "packages/formspec-angular/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/hakistack/formspec-angular/tsconfig.lib.json"
+              "tsConfig": "packages/formspec-angular/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
@@ -208,7 +208,7 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/hakistack/formspec-angular/tsconfig.spec.json",
+            "tsConfig": "packages/formspec-angular/tsconfig.spec.json",
             "include": [
               "src/**/*.spec.ts",
               "forms/**/*.spec.ts",
@@ -221,8 +221,8 @@
           "builder": "@angular-eslint/builder:lint",
           "options": {
             "lintFilePatterns": [
-              "projects/hakistack/formspec-angular/**/*.ts",
-              "projects/hakistack/formspec-angular/**/*.html"
+              "packages/formspec-angular/**/*.ts",
+              "packages/formspec-angular/**/*.html"
             ]
           }
         }

@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: all;
+}
+@source "../../../packages/ng-daisyui/src/**/*.ts";
+@source "../../../packages/ng-daisyui/src/**/*.html";
+@source "../../shared-demos/**/*.ts";
+/* formspec's ng-daisyui look (provideFormspecDaisyUi) writes its daisyUI classes in TypeScript. */
+@source "../../../packages/formspec-angular/**/*.ts";
+@import "../../../packages/ng-daisyui/styles.css";
+@import "../../../packages/ng-daisyui/themes/kaizen.css";
+@import "../../../packages/ng-daisyui/themes/kaizen-light.css";
+@import "../../shared-demos/platform/ui/docs.css";
+
+/* ── Custom font families ── */
+@theme {
+  --font-serif: 'DM Serif Display', 'Georgia', serif;
+  --font-sans: 'Outfit', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+/* Docs shell styles live in apps/shared-demos/platform/ui/docs.css. */
+html {
+  scroll-padding-top: 4.5rem;
+}

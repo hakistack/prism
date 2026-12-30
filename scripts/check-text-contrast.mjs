@@ -12,7 +12,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
-const LIB = join(ROOT, 'projects/hakistack/ng-daisyui/src/lib');
+const LIB = join(ROOT, 'packages/ng-daisyui/src/lib');
 const MIN = 70;
 
 /** [file relative to LIB, substring of the line] — each entry needs a reason. */

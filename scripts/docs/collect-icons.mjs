@@ -22,8 +22,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const OUTPUTS = ['projects/demo/src/app/lucide-icons.generated.ts', 'projects/demo-v4/src/app/lucide-icons.generated.ts'];
-const SOURCES = ['projects/demo/src', 'projects/demo-v4/src', 'projects/shared-demos', 'projects/hakistack/ng-daisyui/src'];
+const OUTPUTS = ['apps/demo/src/app/lucide-icons.generated.ts', 'apps/demo-v4/src/app/lucide-icons.generated.ts'];
+const SOURCES = ['apps/demo/src', 'apps/demo-v4/src', 'apps/shared-demos', 'packages/ng-daisyui/src'];
 const check = process.argv.includes('--check');
 
 const Lucide = await import('@lucide/angular');
@@ -34,7 +34,9 @@ for (const [exportName, value] of Object.entries(Lucide)) {
   if (icon?.node && icon?.name && /^Lucide[A-Z]/.test(exportName) && !byName.has(icon.name)) byName.set(icon.name, exportName);
 }
 
-const files = SOURCES.flatMap((dir) => walk(resolve(ROOT, dir)));
+/** Minified third-party code whose string literals are not icon names (it contains 'battery'). */
+const GENERATED = /pdfium_worker_inline\.ts$/;
+const files = SOURCES.flatMap((dir) => walk(resolve(ROOT, dir))).filter((file) => !GENERATED.test(file));
 const used = new Set();
 const dynamic = [];
 for (const file of files) {
@@ -77,7 +79,7 @@ for (const out of OUTPUTS) {
 // @lucide/angular) so the lazy route never pulls @lucide/angular's 1.5 MB module into a chunk shared with the initial
 // bundle. PascalCase → canonical kebab name cannot be derived by string rules (AArrowDown → a-arrow-down,
 // Grid2x2 → grid-2x2), so the names come from lucide's per-icon file names and must match @lucide/angular exactly.
-const NAMES_OUT = 'projects/demo/src/app/lucide-all-icon-names.generated.ts';
+const NAMES_OUT = 'apps/demo/src/app/lucide-all-icon-names.generated.ts';
 const lucideIcons = resolve(ROOT, 'node_modules/lucide/dist/esm/icons');
 const pairs = readdirSync(lucideIcons)
   .filter((f) => f.endsWith('.js'))

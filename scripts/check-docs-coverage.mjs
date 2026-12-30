@@ -4,9 +4,9 @@
  *
  * Compares four sources of truth and fails (exit 1) when they disagree:
  *   1. the public API      — extracted from public-api.ts with the TS compiler
- *   2. the docs catalog     — projects/shared-demos/platform/catalog/pages.ts
- *   3. the router           — projects/demo/src/app/app.routes.ts
- *   4. the written content  — projects/shared-demos/platform/content/**
+ *   2. the docs catalog     — apps/shared-demos/platform/catalog/pages.ts
+ *   3. the router           — apps/demo/src/app/app.routes.ts
+ *   4. the written content  — apps/shared-demos/platform/content/**
  *
  * Errors (block CI):
  *   - a public symbol no docs page owns (invisible feature)
@@ -30,7 +30,7 @@ import { createJiti } from 'jiti';
 import { Node, Project } from 'ts-morph';
 import { extractPublicApi } from './docs/api-extractor.mjs';
 import { checkDemoSnippets } from './docs/check-demo-snippets.mjs';
-import { extractDemoStrings } from '../projects/shared-demos/platform/i18n/extract-demo-strings.mjs';
+import { extractDemoStrings } from '../apps/shared-demos/platform/i18n/extract-demo-strings.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const WRITE = process.argv.includes('--write');
@@ -76,7 +76,7 @@ for (const [product, api] of Object.entries(API)) {
 }
 
 // ── 2. Catalog ──────────────────────────────────────────────────────────
-const { DOC_PAGES, productOf } = await jiti.import(resolve(ROOT, 'projects/shared-demos/platform/catalog/pages.ts'));
+const { DOC_PAGES, productOf } = await jiti.import(resolve(ROOT, 'apps/shared-demos/platform/catalog/pages.ts'));
 const pageById = new Map(DOC_PAGES.map((p) => [p.id, p]));
 // Same rule as ownerPage() in api-manifest.service.ts: a symbol is owned only by pages of its own product.
 const ownerOf = (s) => {
@@ -118,7 +118,7 @@ for (const s of allSymbols) {
 }
 
 // ── 3. Routes ───────────────────────────────────────────────────────────
-const routePatterns = readRoutes(resolve(ROOT, 'projects/demo/src/app/app.routes.ts'));
+const routePatterns = readRoutes(resolve(ROOT, 'apps/demo/src/app/app.routes.ts'));
 const routeExists = (url) => {
   const path = url.split(/[?#]/)[0].replace(/^\/+|\/+$/g, '');
   const segs = path.split('/');
@@ -143,7 +143,7 @@ for (const api of Object.values(API)) for (const name of api.names.keys()) valid
 const linkOk = (href) => validTargets.has(href.split(/[?#]/)[0].replace(/\/+$/, '') || '/');
 
 // ── 4. Content ──────────────────────────────────────────────────────────
-const contentDir = resolve(ROOT, 'projects/shared-demos/platform/content');
+const contentDir = resolve(ROOT, 'apps/shared-demos/platform/content');
 const content = new Map();
 for (const p of DOC_PAGES.filter((p) => p.hasContent)) {
   // Pages with live examples (components, Icons, Motion) use component content; the rest are articles.
@@ -181,7 +181,7 @@ for (const id of loaderIds)
 // ── 6. Live demos: code examples and Spanish section text ───────────────
 const demoSnippets = checkDemoSnippets(ROOT, symbols);
 for (const e of demoSnippets.errors) err(`demo snippet: ${e}`);
-const { DEMO_STRINGS_ES } = await jiti.import(resolve(ROOT, 'projects/shared-demos/platform/i18n/demo-strings.es.ts'));
+const { DEMO_STRINGS_ES } = await jiti.import(resolve(ROOT, 'apps/shared-demos/platform/i18n/demo-strings.es.ts'));
 const demoStrings = extractDemoStrings(ROOT);
 for (const key of demoStrings)
   if (!DEMO_STRINGS_ES[key]?.trim())
@@ -190,8 +190,8 @@ for (const key of Object.keys(DEMO_STRINGS_ES))
   if (!demoStrings.includes(key)) err(`demo i18n: stale Spanish entry "${key}" — no demo uses this text anymore`);
 
 // ── 5. Playgrounds ──────────────────────────────────────────────────────
-const { PLAYGROUND_SPECS } = await jiti.import(resolve(ROOT, 'projects/shared-demos/platform/playground/playground-specs.ts'));
-const { PLAYGROUNDS } = await jiti.import(resolve(ROOT, 'projects/shared-demos/platform/playground/hosts/index.ts'));
+const { PLAYGROUND_SPECS } = await jiti.import(resolve(ROOT, 'apps/shared-demos/platform/playground/playground-specs.ts'));
+const { PLAYGROUNDS } = await jiti.import(resolve(ROOT, 'apps/shared-demos/platform/playground/hosts/index.ts'));
 for (const [pageId, spec] of Object.entries(PLAYGROUND_SPECS)) {
   if (!pageById.has(pageId)) err(`playground: spec key "${pageId}" is not a docs page`);
   if (!(pageId in PLAYGROUNDS)) err(`playground: "${pageId}" has a spec but no host in playground/hosts/index.ts`);
@@ -373,9 +373,9 @@ function collectLinks(value, out = []) {
 
 function testsForArea(area) {
   const dirs = [
-    `projects/hakistack/ng-daisyui/src/lib/components/${area}`,
-    `projects/hakistack/ng-daisyui/src/lib/services/${area}`,
-    `projects/hakistack/ng-daisyui/src/lib/${area}`,
+    `packages/ng-daisyui/src/lib/components/${area}`,
+    `packages/ng-daisyui/src/lib/services/${area}`,
+    `packages/ng-daisyui/src/lib/${area}`,
   ];
   let n = 0;
   for (const d of dirs) {

@@ -29,7 +29,7 @@ version    = "0.1.0"
 edition    = "2024"
 license    = "MIT"
 authors    = ["Hakistack contributors"]
-repository = "https://github.com/hakistack/ng-daisyui"
+repository = "https://github.com/hakistack/prism"
 publish    = false
 
 [workspace.dependencies]
@@ -58,7 +58,7 @@ nucleo-matcher  = "0.3"        # fuzzy matching (the matcher behind helix / fzf)
 # Vendored fork of pdfium-render 0.9.2 with a tiny patch: public `set_value` on
 # combo/list form fields (+ `as_combo_box_field_mut` / `as_list_box_field_mut`),
 # mirroring what upstream already exposes for text fields. Everything else is
-# verbatim 0.9.2. See vendor/pdfium-render and PDFIUM_ENGINE.md §9h.
+# verbatim 0.9.2. See vendor/pdfium-render and docs/architecture/rust-engine/pdfium.md §9h.
 [patch.crates-io]
 pdfium-render = { path = "vendor/pdfium-render" }
 

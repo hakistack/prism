@@ -12,6 +12,6 @@ export default defineConfig({
   test: {
     name: 'docs',
     environment: 'node',
-    include: ['projects/shared-demos/platform/**/*.spec.ts'],
+    include: ['apps/shared-demos/platform/**/*.spec.ts'],
   },
 });

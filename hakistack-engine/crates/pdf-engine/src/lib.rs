@@ -4,7 +4,7 @@
 //! **with correct text**, the thing pd​f.js cannot do off-thread. Exposes a
 //! persistent-handle API: `open` parses a document once and returns a handle;
 //! `render`/`page_text`/`page_size` reuse the already-parsed document on every
-//! call (no re-parse), and `close` frees it. See `PDFIUM_ENGINE.md`.
+//! call (no re-parse), and `close` frees it. See `docs/architecture/rust-engine/pdfium.md`.
 //!
 //! At runtime a pre-built `pdfium.wasm` (paulocoutinhox/pdfium-lib — growable
 //! heap) must be loaded on the JS side first; `Pdfium::default()` binds to it.
@@ -81,8 +81,8 @@ pub fn close(handle: u32) {
 #[wasm_bindgen]
 pub fn set_hidden_annotations(handle: u32, entries: Vec<u32>) {
     let mut by_page: HashMap<u16, Vec<u16>> = HashMap::new();
-    for pair in entries.chunks_exact(2) {
-        by_page.entry(pair[0] as u16).or_default().push(pair[1] as u16);
+    for [page, annot] in entries.as_chunks::<2>().0 {
+        by_page.entry(*page as u16).or_default().push(*annot as u16);
     }
     HIDDEN.with(|h| {
         let mut h = h.borrow_mut();
@@ -97,13 +97,20 @@ pub fn set_hidden_annotations(handle: u32, entries: Vec<u32>) {
 /// Run `f` (a render of `page`) with the page's hidden annotations flagged
 /// Hidden, restoring their flags afterwards.
 fn with_hidden_annotations<R>(handle: u32, index: u16, page: &PdfPage, f: impl FnOnce() -> R) -> R {
-    let list = HIDDEN.with(|h| h.borrow().get(&handle).and_then(|pages| pages.get(&index).cloned())).unwrap_or_default();
+    let list = HIDDEN
+        .with(|h| {
+            h.borrow()
+                .get(&handle)
+                .and_then(|pages| pages.get(&index).cloned())
+        })
+        .unwrap_or_default();
     let mut restore = Vec::new();
     for i in list {
-        if let Ok(mut annot) = page.annotations().get(i as usize) {
-            if !annot.is_hidden() && annot.set_is_hidden(true).is_ok() {
-                restore.push(i);
-            }
+        if let Ok(mut annot) = page.annotations().get(i as usize)
+            && !annot.is_hidden()
+            && annot.set_is_hidden(true).is_ok()
+        {
+            restore.push(i);
         }
     }
     let result = f();
@@ -170,10 +177,23 @@ pub fn render(handle: u32, index: u16, target_width: i32) -> Result<Array, JsVal
 /// like `render`. Lets the viewer show a sharp viewport at zooms where the whole
 /// page would exceed the browser's canvas limits.
 #[wasm_bindgen]
-pub fn render_tile(handle: u32, index: u16, page_width: i32, page_height: i32, x: i32, y: i32, w: i32, h: i32) -> Result<Array, JsValue> {
+#[allow(clippy::too_many_arguments)] // flat JS-facing signature: handle, page, target size and the tile rect
+pub fn render_tile(
+    handle: u32,
+    index: u16,
+    page_width: i32,
+    page_height: i32,
+    x: i32,
+    y: i32,
+    w: i32,
+    h: i32,
+) -> Result<Array, JsValue> {
     with_doc(handle, |doc| {
         let page = doc.pages().get(index as i32).map_err(to_js)?;
-        let bitmap = with_hidden_annotations(handle, index, &page, || page.render_region(page_width, page_height, x, y, w, h)).map_err(to_js)?;
+        let bitmap = with_hidden_annotations(handle, index, &page, || {
+            page.render_region(page_width, page_height, x, y, w, h)
+        })
+        .map_err(to_js)?;
         let out = Array::new();
         out.push(&JsValue::from_f64(bitmap.width() as f64));
         out.push(&JsValue::from_f64(bitmap.height() as f64));
@@ -283,9 +303,15 @@ pub fn page_links(handle: u32, index: u16) -> Result<Array, JsValue> {
             let row = Array::new();
             row.push(&JsValue::from_f64(rect.left().value as f64));
             row.push(&JsValue::from_f64((page_height - rect.top().value) as f64));
-            row.push(&JsValue::from_f64((rect.right().value - rect.left().value) as f64));
-            row.push(&JsValue::from_f64((rect.top().value - rect.bottom().value) as f64));
-            row.push(&JsValue::from_f64(page_idx.map(|p| p as f64).unwrap_or(-1.0)));
+            row.push(&JsValue::from_f64(
+                (rect.right().value - rect.left().value) as f64,
+            ));
+            row.push(&JsValue::from_f64(
+                (rect.top().value - rect.bottom().value) as f64,
+            ));
+            row.push(&JsValue::from_f64(
+                page_idx.map(|p| p as f64).unwrap_or(-1.0),
+            ));
             row.push(&JsValue::from_str(&uri));
             out.push(&row);
         }
@@ -324,10 +350,15 @@ fn bookmark_node(b: &PdfBookmark) -> Array {
 }
 
 /// Borrow an open document by handle, mapping a missing handle to a JS error.
-fn with_doc<R>(handle: u32, f: impl FnOnce(&PdfDocument<'static>) -> Result<R, JsValue>) -> Result<R, JsValue> {
+fn with_doc<R>(
+    handle: u32,
+    f: impl FnOnce(&PdfDocument<'static>) -> Result<R, JsValue>,
+) -> Result<R, JsValue> {
     DOCS.with(|d| {
         let docs = d.borrow();
-        let doc = docs.get(&handle).ok_or_else(|| JsValue::from_str("unknown document handle"))?;
+        let doc = docs
+            .get(&handle)
+            .ok_or_else(|| JsValue::from_str("unknown document handle"))?;
         f(doc)
     })
 }

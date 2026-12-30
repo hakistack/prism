@@ -1,0 +1,115 @@
+/**
+ * @hakistack/ng-daisyui - DaisyUI v4 Theme Adapter
+ *
+ * Maps --hk-* CSS custom properties to DaisyUI v4 (Tailwind v3) hsl color functions.
+ *
+ * NOTE: this adapter is ALSO bundled into `@hakistack/ng-daisyui/styles-v4.css`
+ * (prepended at build time), so v4 consumers normally need just ONE import:
+ *
+ *   @import "@hakistack/ng-daisyui/styles-v4.css";   // bridge + all lib classes
+ *   @tailwind base;
+ *   @tailwind components;
+ *   @tailwind utilities;
+ *
+ * tailwind.config.js only needs to scan YOUR app (no ng-daisyui preset):
+ *   module.exports = {
+ *     content: ['./src/**\/*.{html,ts}'],
+ *     plugins: [require('daisyui')],
+ *   }
+ *
+ * This standalone file is kept for back-compat / if you want only the bridge.
+ */
+
+/* =====================================================
+   --hk-* VARIABLE MAPPINGS (DaisyUI v4 / hsl)
+   ===================================================== */
+
+:root {
+  --hk-color-base-100: hsl(var(--b1));
+  --hk-color-base-200: hsl(var(--b2));
+  --hk-color-base-300: hsl(var(--b3));
+  --hk-color-base-content: hsl(var(--bc));
+  --hk-color-primary: hsl(var(--p));
+  --hk-color-primary-content: hsl(var(--pc));
+  --hk-color-error: hsl(var(--er));
+  --hk-color-base-content-85: hsl(var(--bc) / 0.85);
+  --hk-color-base-content-70: hsl(var(--bc) / 0.7);
+  --hk-color-base-content-45: hsl(var(--bc) / 0.45);
+  --hk-color-base-content-20: hsl(var(--bc) / 0.2);
+  --hk-color-base-content-15: hsl(var(--bc) / 0.15);
+  --hk-color-base-content-10: hsl(var(--bc) / 0.1);
+  --hk-color-base-content-5: hsl(var(--bc) / 0.05);
+  --hk-radius-field: 0.5rem;
+  --hk-radius-box: 1rem;
+  --hk-color-primary-30: hsl(var(--p) / 0.3);
+  --hk-color-primary-20: hsl(var(--p) / 0.2);
+  --hk-color-primary-15: hsl(var(--p) / 0.15);
+  --hk-color-primary-12: hsl(var(--p) / 0.12);
+  --hk-color-primary-18: hsl(var(--p) / 0.18);
+  --hk-color-error-20: hsl(var(--er) / 0.2);
+  --hk-color-base-200-20: hsl(var(--b2) / 0.2);
+  --hk-color-base-200-35: hsl(var(--b2) / 0.35);
+  --hk-color-base-200-50: hsl(var(--b2) / 0.5);
+  --hk-color-base-200-60: hsl(var(--b2) / 0.6);
+  --hk-color-base-200-90: hsl(var(--b2) / 0.9);
+}
+
+/* =====================================================
+   FORM ELEMENT BORDERS (v4 compatibility)
+   In DaisyUI v5, form elements have borders by default.
+   In v4, the *-bordered modifier was required.
+   These rules auto-apply borders so the library code
+   can omit *-bordered and work on both versions.
+   ===================================================== */
+
+.input:not(.input-ghost),
+.select:not(.select-ghost),
+.textarea:not(.textarea-ghost),
+.file-input:not(.file-input-ghost) {
+  border-width: 1px;
+  border-color: hsl(var(--bc) / 0.2);
+}
+
+/* =====================================================
+   LABEL / FORM-CONTROL COMPAT
+   In v5, label-text / label-text-alt / form-control
+   were removed. The library now uses Tailwind utilities
+   directly. These rules restore v4 visual parity.
+   ===================================================== */
+
+/* form-control provided flex-col in v4; not needed now but harmless */
+
+/* =====================================================
+   daisyUI 5 modifiers the library uses that daisyUI 4 lacks
+   (`input-xl`, `input-neutral`, `menu-xl`). One step up from the
+   v4 `-lg` sizes; colours use the v4 theme variables.
+   ===================================================== */
+
+.input-xl {
+  height: 4.5rem;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+  font-size: 1.375rem;
+  line-height: 2rem;
+}
+
+.input-neutral {
+  --tw-border-opacity: 1;
+  border-color: var(--fallback-n, oklch(var(--n) / var(--tw-border-opacity)));
+}
+.input-neutral:focus,
+.input-neutral:focus-within {
+  --tw-border-opacity: 1;
+  border-color: var(--fallback-n, oklch(var(--n) / var(--tw-border-opacity)));
+  outline-color: var(--fallback-n, oklch(var(--n) / 1));
+}
+
+.menu-xl :where(li:not(.menu-title) > *:not(ul, details, .menu-title)),
+.menu-xl :where(li:not(.menu-title) > details > summary:not(.menu-title)) {
+  padding: 0.875rem 1.75rem;
+  font-size: 1.25rem;
+  line-height: 1.875rem;
+}
+.menu-xl .menu-title {
+  padding: 1rem 2rem;
+}

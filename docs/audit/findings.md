@@ -10,9 +10,9 @@ The architecture/dependency audit from a parallel pass is in
 
 | Piece | State | Decision |
 |---|---|---|
-| `projects/demo` (v5 app) | Shell with a hand-written 330-line nav array, glass header, theme radio dropdown | Rebuilt the shell; nav is now derived from the catalog |
-| `projects/shared-demos/demos/*` | 30 working demo pages, shared with the v4 app | **Kept as-is.** They now render inside the new doc template without edits |
-| `projects/demo-v4` | daisyUI 4 / Tailwind 3 compatibility demo | Untouched. The new doc tabs are opt-in (`provideDocsPlatform()`), so v4 keeps the classic layout |
+| `apps/demo` (v5 app) | Shell with a hand-written 330-line nav array, glass header, theme radio dropdown | Rebuilt the shell; nav is now derived from the catalog |
+| `apps/shared-demos/demos/*` | 30 working demo pages, shared with the v4 app | **Kept as-is.** They now render inside the new doc template without edits |
+| `apps/demo-v4` | daisyUI 4 / Tailwind 3 compatibility demo | Untouched. The new doc tabs are opt-in (`provideDocsPlatform()`), so v4 keeps the classic layout |
 | `scripts/extract-api-docs.mjs` | Regex-based; only component `input()`/`output()`; 30 components | Replaced by a type-checker walk of every `public-api.ts` export (617 symbols, 12 kinds) |
 | `SHOW_OVERVIEW = false` | Getting Started / Installation hidden ("showcase only") | Turned on: the package is published publicly on npm since `85dc567` |
 | Getting started, Installation, Key patterns | Written, hidden | Kept, now reachable |
@@ -110,9 +110,9 @@ Why the initial bundle is large: in the demo, ~3.3 MB of the initial chunk is th
 
 ## 5. Second pass (2026-11-13) — what changed
 
-Work was split with the parallel "library modernization" session: it owns `projects/hakistack/**`
-(library source, themes, schematics, CHANGELOG); the docs session owns `projects/shared-demos/**`,
-`projects/demo/**`, the docs scripts and these reports.
+Work was split with the parallel "library modernization" session: it owns `packages/**`
+(library source, themes, schematics, CHANGELOG); the docs session owns `apps/shared-demos/**`,
+`apps/demo/**`, the docs scripts and these reports.
 
 ### Docs platform
 

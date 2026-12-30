@@ -45,7 +45,7 @@ cargo test  --workspace
 wasm-pack build crates/engine-wasm --target web --out-dir ../../pkg
 ```
 
-The repo-root `scripts/build-wasm.mjs` runs the WASM build and copies the output into `projects/hakistack/ng-daisyui/src/lib/wasm/` for the Angular library to lazy-load.
+The repo-root `scripts/build-wasm.mjs` runs the WASM build and copies the output into `packages/ng-daisyui/src/lib/wasm/` for the Angular library to lazy-load.
 
 ## Bundle sizes
 
@@ -80,7 +80,7 @@ heavy dep (zip+xml / image codecs / libde265 respectively).
 
 ## Roadmap
 
-See per-component plans under `projects/hakistack/ng-daisyui/src/lib/components/*/RUST_ENGINE.md`, indexed by `components/RUST_ENGINE_OVERVIEW.md`.
+See per-component plans under `docs/architecture/rust-engine/*.md`, indexed by `docs/architecture/rust-engine/README.md`.
 
 Phased rollout (high level):
 

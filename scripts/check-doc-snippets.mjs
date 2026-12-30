@@ -33,15 +33,15 @@ const add = (name, code) => {
 };
 
 // 1. quickStarts
-const contentDir = resolve(ROOT, 'projects/shared-demos/platform/content/components');
+const contentDir = resolve(ROOT, 'apps/shared-demos/platform/content/components');
 for (const f of readdirSync(contentDir).filter((f) => f.endsWith('.ts'))) {
   const mod = (await jiti.import(resolve(contentDir, f))).default;
   if (mod.quickStart?.ts) add(`quickstart-${f.replace(/\.ts$/, '')}`, mod.quickStart.ts);
 }
 
 // 2. playground output
-const { PLAYGROUND_SPECS } = await jiti.import(resolve(ROOT, 'projects/shared-demos/platform/playground/playground-specs.ts'));
-const { generatePlaygroundCode } = await jiti.import(resolve(ROOT, 'projects/shared-demos/platform/playground/playground-codegen.ts'));
+const { PLAYGROUND_SPECS } = await jiti.import(resolve(ROOT, 'apps/shared-demos/platform/playground/playground-specs.ts'));
+const { generatePlaygroundCode } = await jiti.import(resolve(ROOT, 'apps/shared-demos/platform/playground/playground-codegen.ts'));
 for (const [id, spec] of Object.entries(PLAYGROUND_SPECS)) {
   add(`playground-${id}-default`, generatePlaygroundCode(spec, spec.defaults));
   const changed = { ...spec.defaults };

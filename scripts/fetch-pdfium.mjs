@@ -13,7 +13,7 @@
  * a wrong (e.g. non-modularize) build again.
  *
  * Placed under engine/pdfium/ — NOT src/lib/wasm/ — because `npm run
- * build:engine` rm -rf's the whole wasm/ tree. See PDFIUM_ENGINE.md §11.
+ * build:engine` rm -rf's the whole wasm/ tree. See docs/architecture/rust-engine/pdfium.md §11.
  *
  * Usage:  npm run fetch:pdfium            (skips if already present)
  *         npm run fetch:pdfium -- --force (re-download)
@@ -34,7 +34,7 @@ const force = process.argv.includes('--force');
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
-const dest = join(root, 'projects/hakistack/ng-daisyui/src/lib/components/pdf-viewer/engine/pdfium');
+const dest = join(root, 'packages/ng-daisyui/src/lib/components/pdf-viewer/engine/pdfium');
 const jsOut = join(dest, 'pdfium.js');
 const wasmOut = join(dest, 'pdfium.wasm');
 

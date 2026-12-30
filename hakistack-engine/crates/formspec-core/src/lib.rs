@@ -2,7 +2,7 @@
 //!
 //! Same contract as the TypeScript engine in `@hakistack/formspec` (`src/expr/`): JSON-only expressions, no code
 //! execution, deterministic results. Parity is not assumed: `tests/conformance.rs` runs the shared corpus
-//! `projects/hakistack/formspec/conformance/expressions.json`, which the TypeScript engine also runs.
+//! `packages/formspec/conformance/expressions.json`, which the TypeScript engine also runs.
 //!
 //! The crate is plain Rust (no `wasm-bindgen`), so servers written in Rust can evaluate the same computed values
 //! and `x-rules` assertions as the browser.

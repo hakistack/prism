@@ -31,31 +31,31 @@ const MAX_TYPE_LENGTH = 600;
  */
 const PACKAGES = {
   ui: {
-    libRoot: 'projects/hakistack/ng-daisyui',
-    tsconfig: 'projects/hakistack/ng-daisyui/tsconfig.lib.json',
+    libRoot: 'packages/ng-daisyui',
+    tsconfig: 'packages/ng-daisyui/tsconfig.lib.json',
     entries: [{ file: 'src/public-api.ts' }],
     packageName: null,
     areaOf: areaFromPath,
     externalArea: 'external',
   },
   i18n: {
-    libRoot: 'projects/hakistack/i18n',
-    tsconfig: 'projects/hakistack/i18n/tsconfig.lib.json',
+    libRoot: 'packages/i18n',
+    tsconfig: 'packages/i18n/tsconfig.lib.json',
     entries: [{ file: 'src/public-api.ts' }],
     packageName: '@hakistack/i18n',
     areaOf: i18nAreaFromPath,
     externalArea: 'i18n-runtime',
   },
   formspec: {
-    libRoot: 'projects/hakistack/formspec',
-    tsconfig: 'projects/hakistack/formspec/tsconfig.lib.json',
+    libRoot: 'packages/formspec',
+    tsconfig: 'packages/formspec/tsconfig.lib.json',
     entries: [{ file: 'src/index.ts' }],
     packageName: '@hakistack/formspec',
     areaOf: formspecAreaFromPath,
     externalArea: 'formspec-external',
   },
   'formspec-angular': {
-    libRoot: 'projects/hakistack/formspec-angular',
+    libRoot: 'packages/formspec-angular',
     tsconfig: 'tsconfig.json',
     entries: [
       { file: 'src/public-api.ts' },
@@ -389,7 +389,7 @@ function areaFromPath(path) {
 
 /** @hakistack/i18n: the Angular-free authoring engine (`/engine`) vs the Angular runtime. */
 function i18nAreaFromPath(path) {
-  return /hakistack\/i18n\/engine\//.test(path) ? 'i18n-engine' : 'i18n-runtime';
+  return /(?:packages|hakistack)\/i18n\/engine\//.test(path) ? 'i18n-engine' : 'i18n-runtime';
 }
 
 /**
@@ -397,13 +397,13 @@ function i18nAreaFromPath(path) {
  * (`src/contracts.ts` → `formspec-contracts`). The docs catalog assigns areas to the formspec pages.
  */
 function formspecAreaFromPath(path) {
-  const m = /hakistack\/formspec\/src\/([^/]+?)(?:\.d)?(?:\.ts)?(?:\/|$)/.exec(path);
+  const m = /(?:packages|hakistack)\/formspec\/src\/([^/]+?)(?:\.d)?(?:\.ts)?(?:\/|$)/.exec(path);
   return m ? `formspec-${m[1]}` : 'formspec-core';
 }
 
 /** @hakistack/formspec-angular: one area per entry point (`formspec-angular`, `formspec-angular-forms`, …). */
 function formspecAngularAreaFromPath(path) {
-  const m = /hakistack\/formspec-angular\/(forms|daisyui|builder)\//.exec(path);
+  const m = /(?:packages|hakistack)\/formspec-angular\/(forms|daisyui|builder)\//.exec(path);
   return m ? `formspec-angular-${m[1]}` : 'formspec-angular';
 }
 

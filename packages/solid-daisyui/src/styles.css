@@ -1,0 +1,110 @@
+/**
+ * @hakistack/solid-daisyui — component styles.
+ *
+ *   @import 'tailwindcss';
+ *   @plugin 'daisyui';
+ *   @import '@hakistack/solid-daisyui/styles.css';
+ */
+
+/* Tailwind reads the classes the components use from the shipped JSX. */
+@source './source/**/*.jsx';
+
+/* Secondary text that keeps 4.5:1 on base-100/200/300. A theme may define --color-base-content-muted; this is the fallback. */
+@theme inline {
+  --color-base-content-muted: var(--color-muted-content, color-mix(in oklab, var(--color-base-content) 78%, var(--color-base-100)));
+}
+
+/* Unlayered on purpose: daisyUI's own rules (`.modal { overflow: clip }`) sit in a layer that would win over `components`. */
+/* ── Popover: anchored to its trigger, in the top layer ─────────────────── */
+.hk-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0.25rem 0;
+  max-width: calc(100vw - 1rem);
+  color: inherit;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks:
+    flip-block,
+    flip-inline,
+    flip-block flip-inline;
+  /* A trigger inside a <th> or a label must not leak its typography. */
+  text-align: start;
+  white-space: normal;
+}
+
+.hk-select-trigger {
+  background-image: none;
+  padding-inline-end: 0.75rem;
+}
+
+/* ── Dialogs ────────────────────────────────────────────────────────────── */
+.hk-dialog {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+}
+.hk-dialog-panel {
+  /* `auto` centres a short dialog and lets a tall one start at the top, so scrolling reaches both ends. */
+  margin: auto;
+  max-width: calc(100vw - 2rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hk-dialog:not(.hk-dialog-raw) .hk-dialog-panel,
+  .hk-toast {
+    animation: hk-enter 0.18s ease-out;
+  }
+}
+
+/* ── Toasts and timers ──────────────────────────────────────────────────── */
+/* daisyUI writes the soft text in the state colour, too faint on its own tint. */
+.hk-toast.alert-soft {
+  color: var(--color-base-content);
+}
+.hk-toast-progress {
+  transform-origin: left;
+  animation: hk-countdown linear forwards;
+}
+
+/* ── Data on screen while a request replaces it ─────────────────────────── */
+.hk-busy {
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+/* ── Form grid: spans per breakpoint, inherited from the previous one ───── */
+.hk-field {
+  grid-column: span var(--span, 1) / span var(--span, 1);
+}
+@media (width >= 40rem) {
+  .hk-field {
+    --s: var(--span-sm, var(--span, 1));
+    grid-column: span var(--s) / span var(--s);
+  }
+}
+@media (width >= 48rem) {
+  .hk-field {
+    --s: var(--span-md, var(--span-sm, var(--span, 1)));
+  }
+}
+@media (width >= 64rem) {
+  .hk-field {
+    --s: var(--span-lg, var(--span-md, var(--span-sm, var(--span, 1))));
+  }
+}
+@media (width >= 80rem) {
+  .hk-field {
+    --s: var(--span-xl, var(--span-lg, var(--span-md, var(--span-sm, var(--span, 1)))));
+  }
+}
+
+@keyframes hk-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+@keyframes hk-countdown {
+  to {
+    transform: scaleX(0);
+  }
+}

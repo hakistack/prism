@@ -122,7 +122,7 @@ Six binary decisions that unblock work. Ratify defaults or amend, then mark ✅.
 ### 5.1 Directory layout
 
 ```
-projects/hakistack/ng-daisyui/src/lib/components/editor/
+packages/ng-daisyui/src/lib/components/editor/
 ├── editor.component.ts          # <hk-editor> — signal-native TipTap wrapper
 ├── editor.component.html
 ├── editor.component.css

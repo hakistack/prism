@@ -23,7 +23,7 @@ not hidden. Several sessions edit this tree at once: stage by pathspec.
 | M8 | Docs: product sections in the docs app (Overview · ng-daisyui · i18n · Contributing), i18n pages + API manifest for `@hakistack/i18n` (ADR-0009) | **Done** — M8a: `DocProduct` + `SECTION_PRODUCT`, `buildSidebar()` (one labelled group per package), Hakistack overview (`/overview`, root redirect), product-aware tab titles, `api-extractor.mjs` takes `pkg`. M8b (after the i18n commit `de198a2`): `i18n` section with Getting started (`/i18n`), Writing translations, Runtime/loading/SSR, CLI & codegen (EN/ES) and its API reference (`/api/i18n`); `api-manifest.i18n.generated.ts` (57 symbols; ng-daisyui manifest byte-identical); package-aware lookup (`/api/i18n/<name>`, `ownerPage` per package, search, import lines incl. `/engine`); `docs:check` requires every i18n symbol to be owned by an i18n page; article pages show the API they own | Low–medium — docs platform + `docs:check` changes | revert |
 | M9 | Peer ranges bound to tested majors (ADR-0010): i18n `@angular/*` `^21.0.0`, `rxjs` `^7.8.0`; ng-daisyui optional `@anthropic-ai/sdk` `>=0.133.0 <2.0.0` (0.133 and 1.9 verified), `ts-morph` `>=20.0.0 <29.0.0` (20–28 verified); `validate` now rejects open-ended `>=` peers | **Done** — both artifacts valid, both consumer installs green; ships with M10 | Medium — changes what consumers may install | revert the two `package.json` lines + the validator line before release |
 | M10 | First independent releases: ng-daisyui (schematics fix, metadata, peer) and i18n (metadata) via `npm run release` → `release.yml` | Needs owner authorisation | Medium — public | `npm deprecate` + patch release |
-| M11 | Repository rename (§4) | Needs owner action | Low with redirects | rename back (redirects follow) |
+| M11 | Repository rename to `hakistack/prism` (§4) | References updated; GitHub rename needs owner action | Low with redirects | rename back (redirects follow) |
 
 Each "Done" step is a self-contained change that can be committed and reverted on its own; suggested commit split
 in §5.
@@ -55,23 +55,24 @@ in §5.
 | — | `test:ui`, `test:i18n`, `lint:ui`, `lint:i18n`, `lint:engine`, `lint:boundaries`, `typecheck[:ui\|:i18n]`, `validate[:ui\|:i18n]`, `build:docs` |
 | `start` / `demo` (both opened a browser) | `start` serves, `demo` serves and opens |
 
-## 4. Repository rename (prepared, not executed)
+## 4. Repository rename: `hakistack/ng-daisyui` → `hakistack/prism`
 
-**Recommendation: `hakistack/hakistack`.** Shortest, matches the npm scope and the root package, conventional for an
-org's main monorepo (`vercel/vercel`, `nrwl/nx`). `hakistack-monorepo` describes the tooling, not the ecosystem;
-`hakistack-workspace` reads like an IDE folder.
+**Chosen name: `hakistack/prism`.** One design system split into several frameworks (Angular, Solid, formspec), and it
+reads the same in English and Spanish. Only the repository changes: npm package names come from each `package.json`
+`"name"` and stay `@hakistack/*`. Rejected: `hakistack/hakistack` (too generic), `meadow` (reads badly in Spanish).
+The metadata below already points at the new URL; the GitHub rename itself needs an org admin.
 
 | Area | Impact | Action |
 |---|---|---|
 | GitHub | Settings → Rename; issues, PRs, stars, Actions history move with it; old URLs and `git` remotes redirect as long as no new repo takes the old name | rename; never recreate `hakistack/ng-daisyui` |
-| Local clones | keep working via redirect | `git remote set-url origin git@github.com:hakistack/hakistack.git` |
-| npm metadata | published versions keep the old URL (redirects) | update `repository`/`homepage`/`bugs` in both package.json files, Cargo `workspace.package.repository`, root package.json; ships with each package's next release |
-| Docs & READMEs | links to `github.com/hakistack/ng-daisyui` | search/replace in README files, docs site content, CONSUMER-USAGE, MIGRATION |
+| Local clones | keep working via redirect | `git remote set-url origin git@github.com:hakistack/prism.git` |
+| npm metadata | published versions keep the old URL (redirects) | **Done** — `repository`/`homepage`/`bugs` in every `packages/*/package.json`, Cargo `workspace.package.repository`, root package.json; ships with each package's next release |
+| Docs & READMEs | links to `github.com/hakistack/ng-daisyui` | **Done** — CONTRIBUTING clone command, docs-site GitHub link, API source links |
 | Badges | none today | add CI badge with the new path |
 | CI/CD | workflows are path-relative — no change; `release.yml` `NPM_TOKEN` secret moves with the repo | none |
 | Vercel | project is linked by repository ID; usually survives a rename | verify the Git integration after renaming; re-link if deployments stop |
 | Renovate | follows the repo | none |
-| Provenance | new releases attest the new repo URL; must match package.json `repository` | update metadata before the first release after the rename |
+| Provenance | new releases attest the new repo URL; must match package.json `repository` | **Done** (metadata updated). Publishing uses the `NPM_TOKEN` secret, not an npm trusted publisher, so nothing to change on npmjs.com |
 | Local folder | `ui-library-workspace` is a local name only | optional |
 
 ## 5. Suggested commits (by pathspec — the tree also holds other sessions' work)

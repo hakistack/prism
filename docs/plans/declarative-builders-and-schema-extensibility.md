@@ -3,10 +3,10 @@
 Status: **M1 shipped** (table `columns` map + codemod); M2–M7 proposed
 Owner: TBD
 Related:
-- `projects/hakistack/ng-daisyui/src/lib/components/dynamic-form/dynamic-form.schema.ts` (new declarative forms API)
-- `projects/hakistack/ng-daisyui/src/lib/components/dynamic-form/dynamic-form.helpers.ts` (`createForm`)
-- `projects/hakistack/ng-daisyui/src/lib/components/table/table.helpers.ts` (`createTable`)
-- `projects/hakistack/ng-daisyui/src/lib/components/tree/tree.helpers.ts` (`createTree`, `buildTree`)
+- `packages/ng-daisyui/src/lib/components/dynamic-form/dynamic-form.schema.ts` (new declarative forms API)
+- `packages/ng-daisyui/src/lib/components/dynamic-form/dynamic-form.helpers.ts` (`createForm`)
+- `packages/ng-daisyui/src/lib/components/table/table.helpers.ts` (`createTable`)
+- `packages/ng-daisyui/src/lib/components/tree/tree.helpers.ts` (`createTree`, `buildTree`)
 
 ---
 

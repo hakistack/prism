@@ -4,7 +4,7 @@ This file provides guidance to Codex (claude.ai/code) when working with code in 
 
 ## Build Commands
 
-Scripts follow `<verb>:<product>` with products `ui` (@hakistack/ng-daisyui), `i18n` (@hakistack/i18n), `formspec` (@hakistack/formspec), `engine` (Rust/WASM) and `docs`. A bare verb runs every product. Full reference: CONTRIBUTING.md.
+Scripts follow `<verb>:<product>` with products `ui` (@hakistack/ng-daisyui), `i18n` (@hakistack/i18n), `formspec` (@hakistack/formspec), `solid` (@hakistack/solid-daisyui), `engine` (Rust/WASM) and `docs`. A bare verb runs every product. Full reference: CONTRIBUTING.md.
 
 ```bash
 npm start                  # Docs/demo app on :58790 (npm run demo also opens the browser)
@@ -12,6 +12,7 @@ npm run build              # build:ui + build:i18n (the engine is never rebuilt 
 npm run build:ui           # @hakistack/ng-daisyui → dist/hakistack/ng-daisyui (PDFium worker, CSS, exports, schematics)
 npm run build:i18n         # @hakistack/i18n → dist/hakistack/i18n (+ CLI, schematics)
 npm run build:formspec     # @hakistack/formspec → dist/hakistack/formspec (tsc, per-file ESM; framework-agnostic)
+npm run build:solid        # @hakistack/solid-daisyui → dist/hakistack/solid-daisyui (Vite + tsc)
 npm run build:engine       # Rust → WASM, output copied into the ui sources (needs wasm-pack)
 npm run build:watch        # ng-daisyui development build in watch mode
 npm test                   # Unit tests of both libraries (Vitest); test:ui / test:i18n / test:engine per product
@@ -28,13 +29,13 @@ npm run publish:ui         # Publish from dist after release (guards: validated,
 
 ## Architecture
 
-This is the Hakistack monorepo (Angular CLI workspace + Cargo workspace). Products: `@hakistack/ng-daisyui` (Angular UI library, `projects/hakistack/ng-daisyui`), `@hakistack/i18n` (Transloco-based i18n, `projects/hakistack/i18n`, independent of ng-daisyui), `@hakistack/formspec` (framework-agnostic schema forms engine, `projects/hakistack/formspec`, no Angular/DOM/ng-daisyui; guidance in its own AGENTS.md), `hakistack-engine/` (private Rust/WASM engines consumed by ng-daisyui) and the docs app (`projects/demo` + `projects/shared-demos`). Packages are versioned and released independently; a published package may only import what its own package.json declares (`npm run lint:boundaries`). Architecture: docs/architecture/monorepo.md.
+This is the Hakistack monorepo (Angular CLI workspace + Cargo workspace). Products: `@hakistack/ng-daisyui` (Angular UI library, `packages/ng-daisyui`), `@hakistack/i18n` (Transloco-based i18n, `packages/i18n`, independent of ng-daisyui), `@hakistack/formspec` (framework-agnostic schema forms engine, `packages/formspec`, no Angular/DOM/ng-daisyui; guidance in its own AGENTS.md), `@hakistack/solid-daisyui` (SolidJS 2 UI kit, `packages/solid-daisyui`, guidance in its own AGENTS.md), `hakistack-engine/` (private Rust/WASM engines consumed by ng-daisyui) and the docs app (`apps/demo` + `apps/shared-demos`). Packages are versioned and released independently; a published package may only import what its own package.json declares (`npm run lint:boundaries`). Architecture: docs/architecture/monorepo.md.
 
 ### Project Structure
 
 ```
-projects/
-├── hakistack/ng-daisyui/   # Library source
+packages/                   # Published libraries, one folder per npm package
+├── ng-daisyui/             # @hakistack/ng-daisyui (Angular, ng-packagr)
 │   ├── src/lib/
 │   │   ├── components/     # Standalone UI components
 │   │   ├── grid-core/      # Render-agnostic grid logic shared by hk-table + hk-datagrid (controllers, WASM table engine, aggregates, types). Must not import from components/ (ESLint-enforced)
@@ -44,8 +45,14 @@ projects/
 │   │   └── utils/          # Utility functions
 │   ├── src/public-api.ts   # Library exports (barrel file)
 │   └── ng-package.json     # ng-packagr configuration
-└── demo/                   # Demo app for local testing (imports library source directly)
-    └── src/app/            # Demo app components
+├── i18n/                   # @hakistack/i18n (Angular + CLI)
+├── formspec/               # @hakistack/formspec (framework-agnostic, tsc)
+├── formspec-angular/       # @hakistack/formspec-angular
+└── solid-daisyui/          # @hakistack/solid-daisyui (SolidJS 2, Vite + tsc; own npm workspace and toolchain; see its AGENTS.md)
+apps/                       # Private apps
+├── demo/                   # Docs site (imports library source directly)
+├── demo-v4/                # Same demos on daisyUI 4 / Tailwind 3
+└── shared-demos/           # Docs platform + live examples
 ```
 
 ### Key Patterns
@@ -104,7 +111,7 @@ const form = createForm({
 
 ### Docs platform (demo app = official docs)
 
-The `demo` app is the documentation site. Pieces live in `projects/shared-demos/platform/`:
+The `demo` app is the documentation site. Pieces live in `apps/shared-demos/platform/`:
 
 - `catalog/pages.ts` — every docs page (route, section, plain-language summary EN/ES, keywords, examples, and `areas`/`symbols` = which public API it owns). Drives the sidebar, search and coverage.
 - `content/components/<id>.ts`, `content/articles/<id>.ts` — lazy long-form content (`{ en, es }` everywhere).

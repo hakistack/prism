@@ -5,7 +5,28 @@ The `migrate-table-columns` schematic rewrites the legacy `createTable({ visible
 `columns` map: `ng generate @hakistack/ng-daisyui:migrate-table-columns` (needs `ts-morph`, an optional peer:
 `npm i -D ts-morph`).
 
-## 0.3.x → 0.4.0 (unreleased)
+## 0.4.x → 0.5.0 (unreleased)
+
+### Deprecated `TableComponent` members removed
+
+These public members of `hk-table`'s component class were deprecated in 0.4.0 and are gone: `pageSizeOptionsSignal`, `nextCursorSignal`, `prevCursorSignal`, `openFilterPos`, `openFilterField`, `actionsColIndexSignal`, `treeIndentSizeSignal`, `showIndentGuidesSignal`, `globalSearchModeSignal`, `columnWidthsSignal`, `stickyStartColumnsSignal`, `stickyEndColumnsSignal`, `hasAggregateFooterSignal`, `trackByPage`, `trackByPageSize`, `getCellDisplay()`.
+The component did not use them; they only mirrored configuration. Read the values from your own `createTable()` /
+`TableConfig` instead (for example `pagination.pageSizeOptions`, `treeTable.indentSize`, `globalSearch.mode`).
+
+### Table action `buttonClass` replaces the default color and size
+
+A `btn-<color>` (or `btn-ghost` / `btn-link`) in an action's `buttonClass` / `buttonClasses` now replaces the color its
+`type` brings, and a `btn-<size>` replaces `btn-sm`. If you relied on both colors being present (the later one in the
+CSS won), nothing to do; if you added a size and expected `btn-sm` to stay, drop your size class.
+
+### Dynamic-form grid `colSpan` on small screens
+
+`colSpan` values — numbers and responsive objects — count the configured `gridColumns` at every breakpoint and are
+converted to the columns the collapsed grid really has (`colSpan: 6` of 12 is the full row on a phone and half the row
+from `md`). `gridColumns: 12` collapses 1 → 6 (`md`) → 12 (`lg`). If you wrote responsive values in terms of the old
+3 / 4 / 6-column steps of a 12-column grid, rewrite them in twelfths.
+
+## 0.3.x → 0.4.0
 
 ### Peer dependencies
 

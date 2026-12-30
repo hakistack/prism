@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, '..');
-const projectRoot = join(repoRoot, 'projects/hakistack/i18n');
+const projectRoot = join(repoRoot, 'packages/i18n');
 const cliSrc = join(projectRoot, 'cli');
 const distRoot = join(repoRoot, 'dist/hakistack/i18n');
 // Output as .cjs: ng-packagr marks the dist package.json `"type": "module"`,

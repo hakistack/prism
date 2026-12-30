@@ -822,7 +822,7 @@ Every controller returns a `config` signal — bind it to the component's `[conf
 
 ## 15. When in doubt
 
-1. Search the demo app under `projects/shared-demos/demos/*-demo.component.ts` — every component has at least one canonical usage there.
+1. Search the demo app under `apps/shared-demos/demos/*-demo.component.ts` — every component has at least one canonical usage there.
 2. Read the JSDoc on `createForm`, `createTable`, `createTree`, `createCommandPalette`, `createPdfViewer` — each one has annotated `@example` blocks.
 3. The two reference guides inside the demo app are the source of truth for the why:
    - `/getting-started` — landing tour

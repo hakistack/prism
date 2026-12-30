@@ -11,12 +11,14 @@ Why it looks like this: [ADRs](adr/README.md). How we got here: [audit](../audit
 ## 1. Layout
 
 ```
-hakistack/ (repo; currently github.com/hakistack/ng-daisyui — rename prepared, see migration plan §4)
-├── projects/                      Angular CLI workspace root (angular.json → newProjectRoot)
-│   ├── hakistack/
-│   │   ├── ng-daisyui/            PRODUCT  @hakistack/ng-daisyui — Angular UI library (+ Tailwind plugin, themes, schematics)
-│   │   ├── i18n/                  PRODUCT  @hakistack/i18n — Transloco-based i18n (runtime, /engine, CLI, schematics)
-│   │   └── formspec/              PRODUCT  @hakistack/formspec — framework-agnostic schema forms engine (tsc, no Angular)
+prism/ (repo github.com/hakistack/prism, formerly hakistack/ng-daisyui — see migration plan §4)
+├── packages/                      published libraries, one folder per npm package (ADR-0012)
+│   ├── ng-daisyui/                PRODUCT  @hakistack/ng-daisyui — Angular UI library (+ Tailwind plugin, themes, schematics)
+│   ├── i18n/                      PRODUCT  @hakistack/i18n — Transloco-based i18n (runtime, /engine, CLI, schematics)
+│   ├── formspec/                  PRODUCT  @hakistack/formspec — framework-agnostic schema forms engine (tsc, no Angular)
+│   ├── formspec-angular/          PRODUCT  @hakistack/formspec-angular — Angular adapter for formspec
+│   └── solid-daisyui/             PRODUCT  @hakistack/solid-daisyui — SolidJS 2 UI kit (Vite + tsc; npm workspace with its own toolchain)
+├── apps/
 │   ├── demo/                      APP      docs site (the official documentation)
 │   ├── shared-demos/              APP      docs platform + live examples shared by demo and demo-v4
 │   └── demo-v4/                   APP      compatibility harness: same demos on daisyUI 4 / Tailwind 3 (npm workspace)
@@ -31,18 +33,18 @@ hakistack/ (repo; currently github.com/hakistack/ng-daisyui — rename prepared,
 ├── docs/                          architecture, ADRs, audits, maintenance (this file)
 ├── .github/workflows/             ci.yml (selective), release.yml (manual, one package, provenance)
 ├── angular.json · tsconfig.json   Angular CLI workspace + path aliases (monorepo development only)
-└── package.json                   private root "hakistack": toolchain, script entry points, workspaces: [projects/demo-v4]
+└── package.json                   private root "hakistack": toolchain, script entry points, workspaces: [apps/demo-v4, packages/solid-daisyui]
 ```
 
-Folder names are kept from the original layout on purpose (ADR-0004): `projects/hakistack/<product>` already
-namespaces products, and `hakistack-engine/` is already ecosystem-named.
+`packages/` holds what is published and `apps/` what is not, whatever the framework (ADR-0012). `hakistack-engine/` keeps
+its name. Build output stays in `dist/hakistack/<package>`.
 
 ## 2. Products and their boundaries
 
 | | @hakistack/ng-daisyui | @hakistack/i18n | hakistack-engine |
 |---|---|---|---|
 | Kind | Angular library | Angular library + Node CLI | Rust/WASM (private) |
-| Source | `projects/hakistack/ng-daisyui` | `projects/hakistack/i18n` | `hakistack-engine/` |
+| Source | `packages/ng-daisyui` | `packages/i18n` | `hakistack-engine/` |
 | Artifact | `dist/hakistack/ng-daisyui` (npm) | `dist/hakistack/i18n` (npm) | TS glue + base64 WASM written into `ng-daisyui/src/lib/wasm` |
 | Entry points | `.` (+ `./styles`, `./styles-v4`, `./themes/*`, `./plugin`) | `.`, `./engine`, bin `hakistack-i18n` | — |
 | Depends on (workspace) | — (engine output is vendored source) | — | — |
@@ -80,8 +82,8 @@ graph TD
   end
   subgraph private
     ENGINE["hakistack-engine (Cargo)"]
-    DOCS["docs: projects/demo + shared-demos"]
-    V4["docs-v4: projects/demo-v4 (daisyUI 4 / TW3)"]
+    DOCS["docs: apps/demo + shared-demos"]
+    V4["docs-v4: apps/demo-v4 (daisyUI 4 / TW3)"]
   end
   subgraph checks
     SMOKE_UI["tests/consumer-smoke"]
@@ -99,7 +101,7 @@ graph TD
 ```
 
 The only non-obvious edge is the dotted one: `build:ui` compiles `styles-v4.css` with the daisyUI 4 / Tailwind 3 stack
-installed in `projects/demo-v4/node_modules`. demo-v4 is an npm workspace (ADR-0003), so the root `npm ci` installs it:
+installed in `apps/demo-v4/node_modules`. demo-v4 is an npm workspace (ADR-0003), so the root `npm ci` installs it:
 npm nests the conflicting Tailwind 3 / daisyUI 4 versions there.
 
 ## 3. Commands
@@ -131,26 +133,29 @@ provenance, refuses without the release tag. Details: [releasing.md](../maintena
 
 | Changed | Jobs |
 |---|---|
-| `projects/hakistack/ng-daisyui/**`, ui build scripts, `tests/consumer-smoke/**` | lint, ui, docs, e2e |
-| `projects/hakistack/i18n/**`, i18n build scripts, `tests/consumer-smoke-i18n/**` | lint, i18n |
-| `projects/demo*/**`, `projects/shared-demos/**`, docs scripts, `e2e/**` | lint, docs, e2e |
+| `packages/ng-daisyui/**`, ui build scripts, `tests/consumer-smoke/**` | lint, ui, docs, e2e |
+| `packages/i18n/**`, i18n build scripts, `tests/consumer-smoke-i18n/**` | lint, i18n |
+| `apps/demo*/**`, `apps/shared-demos/**`, docs scripts, `e2e/**` | lint, docs, e2e |
 | `hakistack-engine/**` | rust (+ libheif when its folders change) |
 | root config, lockfile, workflows, `scripts/workspace/**` | everything |
 
 ## 5. Adding a product
 
-1. **Angular library**: `ng generate library @hakistack/<name> --project-root projects/hakistack/<name>`; give its
+1. **Angular library**: `ng generate library @hakistack/<name> --project-root packages/<name>`; give its
    `package.json` `repository.directory`, `license`, `publishConfig.access`, `sideEffects`, explicit peers.
 2. Add an entry to `scripts/workspace/products.mjs` (id, name, root, dist, consumer template, shipped dirs).
    `lint:boundaries`, `validate:<id>`, `release` and `publish` pick it up from there.
 3. Add `build:<id>`, `test:<id>`, `lint:<id>`, `typecheck:<id>`, `validate:<id>`, `test:consumer:<id>`,
    `publish:<id>` scripts, and its path group + job in `ci.yml` (mirror the i18n job).
 4. Add `tests/consumer-smoke-<id>/` (copy the i18n one) and a README + CHANGELOG in the package.
-5. **TypeScript tool (non-Angular)**: same steps, built with `tsc`/esbuild instead of ng-packagr. If it needs its own
+5. **SolidJS library**: copy the shape of `packages/solid-daisyui` (kind `npm-solid-library`): add it to the root `workspaces`,
+   ship JSX source under the `solid` export condition plus compiled ESM, and keep `solid-js` / `@solidjs/web` as peers.
+   Any other framework works the same way: its own npm workspace, its own toolchain, one entry in `products.mjs`.
+6. **TypeScript tool (non-Angular)**: same steps, built with `tsc`/esbuild instead of ng-packagr. If it needs its own
    dependency versions, make it an npm workspace (ADR-0003).
-6. **Rust engine**: add a crate to `hakistack-engine/Cargo.toml` `members`. Keep it private unless another product
+7. **Rust engine**: add a crate to `hakistack-engine/Cargo.toml` `members`. Keep it private unless another product
    needs it as a standalone package; a new WASM bundle gets a block in `scripts/build-wasm.mjs`, and its generated
    glue + inline modules are tracked (ADR-0007).
-7. Docs: add the product's section(s) to `DocSection` and `SECTION_PRODUCT` (`projects/shared-demos/platform/catalog/`),
+8. Docs: add the product's section(s) to `DocSection` and `SECTION_PRODUCT` (`apps/shared-demos/platform/catalog/`),
    its title to `PRODUCT_TITLES`/`PRODUCT_BRANDS`, and its pages to `DOC_PAGES`; the sidebar groups them under the
    npm name automatically. For an API reference, extract its manifest with `extractPublicApi(root, '<id>')`.

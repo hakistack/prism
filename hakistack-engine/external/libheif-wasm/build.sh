@@ -11,7 +11,7 @@
 #   5. copy artifacts + emit TS shims for Angular library inline-bundling
 #
 # Output:  hakistack-engine/external/libheif-wasm/build/libheif_wasm.{js,wasm}
-# Plus a copy lands in:  projects/hakistack/ng-daisyui/src/lib/wasm/libheif/
+# Plus a copy lands in:  packages/ng-daisyui/src/lib/wasm/libheif/
 #
 # Run from repo root:  npm run build:libheif
 #
@@ -38,7 +38,7 @@ VENDOR="${HERE}/vendor"
 BUILD="${HERE}/build"
 CARGO_TARGET_DIR="${BUILD}/cargo-target"
 CRATE_DIR="${REPO_ROOT}/hakistack-engine/crates/libheif-bridge"
-ANGULAR_TARGET="${REPO_ROOT}/projects/hakistack/ng-daisyui/src/lib/wasm/libheif"
+ANGULAR_TARGET="${REPO_ROOT}/packages/ng-daisyui/src/lib/wasm/libheif"
 
 LIBDE265_SRC="${VENDOR}/libde265-${LIBDE265_VERSION}"
 LIBHEIF_SRC="${VENDOR}/libheif-${LIBHEIF_VERSION}"
@@ -265,7 +265,7 @@ node -e "
 # Demo public copy (dev-server convenience; the lib's FESM inlines the
 # base64 for the real loader, so this isn't strictly required at
 # runtime — but matches the convention of the other WASM bundles).
-for demo in projects/demo/public projects/demo-v4/public; do
+for demo in apps/demo/public apps/demo-v4/public; do
   abs="${REPO_ROOT}/$demo"
   if [[ -d "$abs" ]]; then
     cp "$CARGO_JS"   "$abs/libheif_wasm.js"

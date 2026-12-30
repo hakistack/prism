@@ -20,7 +20,7 @@
 //!
 //! Sorts by the pre-folded `lower` field of each [`TextColumn`], so the order
 //! is case-insensitive. Locale-aware comparison via `icu_collator` is on the
-//! roadmap behind a Cargo feature flag — see `RUST_ENGINE.md` §5.3.
+//! roadmap behind a Cargo feature flag — see `docs/architecture/rust-engine/table.md` §5.3.
 
 use std::cmp::Ordering;
 

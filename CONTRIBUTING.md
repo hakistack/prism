@@ -7,7 +7,7 @@ below let you build, test and check just that one. Architecture and rules:
 ## Setup
 
 ```bash
-git clone git@github.com:hakistack/ng-daisyui.git hakistack && cd hakistack
+git clone git@github.com:hakistack/prism.git && cd prism
 npm ci                 # one install: toolchain, both libraries, and the demo-v4 workspace (Tailwind 3 / daisyUI 4)
 ```
 
@@ -16,6 +16,9 @@ Node ≥ 22 and npm 11. For the Rust engines: stable Rust (pinned by `hakistack-
 committed.
 
 ## Commands
+
+The Solid kit follows the same names (`build:solid`, `test:solid`, `typecheck:solid`, `validate:solid`,
+`test:consumer:solid`); its toolchain is nested in `packages/solid-daisyui/node_modules`.
 
 Scripts are named `<verb>:<product>`; products are `ui` (@hakistack/ng-daisyui), `i18n` (@hakistack/i18n), `engine`
 (Rust/WASM) and `docs`. A verb without a product runs all of them.

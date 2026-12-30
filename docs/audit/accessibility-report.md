@@ -83,7 +83,7 @@ already using it. The six themes that still fail are low-contrast by design; app
 
 - `e2e/components-a11y.spec.ts` (CI, Chromium): axe WCAG 2.2 AA over the live examples (`[examples]`) of **every**
   example route in the docs catalog — 128 routes, serious/critical must be zero. Routes come from
-  `projects/shared-demos/platform/catalog/pages.ts`, so new examples are audited automatically. Runs with reduced motion
+  `apps/shared-demos/platform/catalog/pages.ts`, so new examples are audited automatically. Runs with reduced motion
   so contrast is never measured mid-fade. User-document content (PDF pages, converted DOCX/EML) is excluded.
 - `e2e/docs-platform.spec.ts`: axe over the docs chrome on Chromium, Firefox and WebKit; `e2e/pdf-workspace.spec.ts` /
   `document-workspace.spec.ts`: workspaces in four themes. `e2e/app.spec.ts` assertions are unconditional.

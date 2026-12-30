@@ -210,4 +210,4 @@ exportToJson(rows, config.columns, 'users.json');
 
 ## High-volume engine (optional, WASM)
 
-For very large datasets there is a lazy-loaded Rust engine: `TableEngineService` / `TableHandle` and `provideTableEngineWasmUrl(...)`. See `public-api.ts` (`Engine*` types) and `RUST_ENGINE_OVERVIEW.md`.
+For very large datasets there is a lazy-loaded Rust engine: `TableEngineService` / `TableHandle` and `provideTableEngineWasmUrl(...)`. See `public-api.ts` (`Engine*` types) and `docs/architecture/rust-engine/README.md`.
