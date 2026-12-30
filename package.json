@@ -168,7 +168,7 @@
     "@anthropic-ai/sdk": "^0.133.0",
     "@axe-core/playwright": "^4.13.0",
     "@faker-js/faker": "^10.4.0",
-    "@playwright/test": "^1.59.1",
+    "@playwright/test": "^1.66.1",
     "@size-limit/file": "^12.0.1",
     "@tailwindcss/vite": "^4.2.2",
     "@tiptap/core": "^3.22.4",
