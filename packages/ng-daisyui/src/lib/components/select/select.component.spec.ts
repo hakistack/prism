@@ -4,6 +4,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { FuzzyEngineService } from '../../services';
 import { SelectComponent, SelectOption } from './select.component';
+import { provideHkSelectLabels } from './select.labels';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -123,8 +124,8 @@ describe('SelectComponent', () => {
     it('should have default input values', () => {
       fixture.detectChanges();
 
-      expect(component.placeholder()).toBe('Select an option');
-      expect(component.searchPlaceholder()).toBe('Search options...');
+      expect(component.placeholder()).toBeUndefined();
+      expect(component.searchPlaceholder()).toBeUndefined();
       expect(component.allowClear()).toBe(true);
       expect(component.disabled()).toBe(false);
       expect(component.multiple()).toBe(false);
@@ -1996,5 +1997,70 @@ describe('SelectComponent fuzzy engine loading', () => {
     fixture.componentInstance.searchTerm.set('opt');
     TestBed.tick();
     expect(createIndex).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('SelectComponent labels', () => {
+  function create(): ComponentFixture<SelectComponent> {
+    const fixture = TestBed.createComponent(SelectComponent);
+    fixture.componentRef.setInput('options', MOCK_OPTIONS);
+    fixture.componentRef.setInput('multiple', true);
+    fixture.componentRef.setInput('enableSearch', true);
+    fixture.componentRef.setInput('maxChipsVisible', 1);
+    return fixture;
+  }
+
+  it('uses provideHkSelectLabels for every visible and accessible text, and per-select inputs still win', async () => {
+    const labels = signal({
+      placeholder: 'Elige una opción',
+      searchPlaceholder: 'Buscar…',
+      selectAll: 'Seleccionar todo',
+      selectedCount: (n: number) => `${n} elegidos`,
+      selectedOptionsAriaLabel: 'Opciones elegidas',
+      removeOptionAriaLabel: (label: string) => `Quitar ${label}`,
+      moreSelectedAriaLabel: (n: number) => `${n} más`,
+      optionsAriaLabel: 'Opciones',
+      searchAriaLabel: 'Buscar opciones',
+    });
+    await TestBed.configureTestingModule({ imports: [SelectComponent], providers: [provideHkSelectLabels(labels)] }).compileComponents();
+
+    const fixture = create();
+    fixture.detectChanges();
+    expect((query(fixture, 'input[type="text"]') as HTMLInputElement).placeholder).toBe('Elige una opción');
+
+    fixture.componentInstance.writeValue(['apple', 'banana']);
+    fixture.detectChanges();
+    expect(query(fixture, '[role="group"]')?.getAttribute('aria-label')).toBe('Opciones elegidas');
+    expect(query(fixture, '[role="group"] button')?.getAttribute('aria-label')).toBe('Quitar Apple');
+    expect(query(fixture, '.badge-neutral')?.getAttribute('aria-label')).toBe('1 más');
+
+    openDropdown(fixture);
+    const panel = overlayRoot().querySelector('[role="dialog"]') as HTMLElement;
+    expect(panel.getAttribute('aria-label')).toBe('Opciones');
+    const search = panel.querySelector('input[role="combobox"]') as HTMLInputElement;
+    expect(search.placeholder).toBe('Buscar…');
+    expect(search.getAttribute('aria-label')).toBe('Buscar opciones');
+    expect(panel.textContent).toContain('2 elegidos');
+
+    fixture.componentRef.setInput('selectedSuffix', 'marcados');
+    fixture.componentRef.setInput('selectAllLabel', 'Todo');
+    fixture.detectChanges();
+    expect(panel.textContent).toContain('2 marcados');
+    expect(panel.textContent).toContain('Todo');
+
+    // A signal source follows language switches.
+    labels.update((l) => ({ ...l, optionsAriaLabel: 'Options' }));
+    fixture.detectChanges();
+    expect(panel.getAttribute('aria-label')).toBe('Options');
+  });
+
+  it('falls back to the English defaults without a provider', async () => {
+    await TestBed.configureTestingModule({ imports: [SelectComponent] }).compileComponents();
+    const fixture = create();
+    fixture.componentInstance.writeValue(['apple', 'banana']);
+    fixture.detectChanges();
+    expect(query(fixture, '[role="group"] button')?.getAttribute('aria-label')).toBe('Remove Apple');
+    openDropdown(fixture);
+    expect(overlayRoot().textContent).toContain('2 selected');
   });
 });

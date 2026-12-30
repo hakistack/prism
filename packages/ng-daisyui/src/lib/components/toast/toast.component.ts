@@ -16,6 +16,9 @@ import { Toast, ToastAction, ToastPosition, ToastSeverity } from './toast.types'
 type PositionVertical = 'top' | 'bottom';
 type PositionHorizontal = 'start' | 'center' | 'end';
 
+/**
+ * Renders the toasts queued through `ToastService`; place one `hk-toast` at the app root.
+ */
 @Component({
   selector: 'hk-toast',
   imports: [CommonModule, LucideDynamicIcon, LucideX],

@@ -572,7 +572,7 @@
 
 :host ::ng-deep .hk-pdf-design-label {
   fill: var(--hk-pdf-primary);
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
   pointer-events: none;
 }
 

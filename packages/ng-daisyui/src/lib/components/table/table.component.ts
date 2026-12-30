@@ -194,6 +194,10 @@ function leadCells(shown: readonly boolean[]): number[] {
 /** Width (px) a data column without `width`/`minWidth` gets in the virtual layout before it scrolls horizontally. */
 const VIRTUAL_MIN_COLUMN_WIDTH = 120;
 
+/**
+ * Data table (`hk-table`) driven by a `createTable()` config: sorting, filters, global search, pagination,
+ * selection, tree rows, virtual scroll and grouping. New grid features go to `hk-datagrid`.
+ */
 @Component({
   selector: 'hk-table',
   imports: [
@@ -350,14 +354,8 @@ export class TableComponent<T extends object> implements OnDestroy {
 
   readonly pageIndexSignal = this.pagination.pageIndex;
   readonly pageSizeSignal = this.pagination.pageSize;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly pageSizeOptionsSignal = this.pagination.pageSizeOptions;
   readonly modeSignal = this.pagination.mode;
   readonly isServerSidePaginationSignal = this.pagination.isServerSide;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly nextCursorSignal = this.pagination.nextCursor;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly prevCursorSignal = this.pagination.prevCursor;
   private readonly totalPagesSignal = this.pagination.totalPages;
 
   // Outputs
@@ -456,8 +454,6 @@ export class TableComponent<T extends object> implements OnDestroy {
    * anchor positioning is Chromium-only as of 2026 — so we compute it
    * ourselves to work in Firefox / Safari too.
    */
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly openFilterPos = signal<{ top: number; left: number } | null>(null);
   readonly openBulkActionDropdown = signal<string | null>(null); // Track which bulk action dropdown is open
 
   // Tree-table state (expansion, animating keys, topology caches) lives on
@@ -620,14 +616,6 @@ export class TableComponent<T extends object> implements OnDestroy {
   readonly startActionsColIndexSignal = computed(() => this.displayedColumnsSignal().indexOf('actions_start'));
   /** Column index of the end-side actions column within displayedColumnsSignal (-1 if none). */
   readonly endActionsColIndexSignal = computed(() => this.displayedColumnsSignal().indexOf('actions_end'));
-  /** Column index of the primary actions column — end side if present, else start side. */
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly actionsColIndexSignal = computed(() => {
-    const endIdx = this.endActionsColIndexSignal();
-    if (endIdx !== -1) return endIdx;
-    const startIdx = this.startActionsColIndexSignal();
-    return startIdx === -1 ? this.displayedColumnsSignal().length - 1 : startIdx;
-  });
 
   // Column reorder enable flag — state and handlers live on ColumnUiController.
   readonly enableColumnReorderSignal = computed(() => this.fieldConfig()?.enableColumnReorder ?? false);
@@ -747,11 +735,7 @@ export class TableComponent<T extends object> implements OnDestroy {
   readonly expandedRowKeys = this.tree.expandedKeys;
   readonly treeAnimatingKeys = this.tree.animatingKeys;
   readonly isTreeTableSignal = this.tree.enabled;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly treeIndentSizeSignal = this.tree.indentSize;
   private readonly childrenPropertySignal = this.tree.childrenProperty;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly showIndentGuidesSignal = this.tree.showIndentGuides;
   readonly checkboxCascadeSignal = this.tree.cascadeMode;
   readonly filterHierarchyModeSignal = this.tree.filterHierarchyMode;
 
@@ -888,8 +872,6 @@ export class TableComponent<T extends object> implements OnDestroy {
   readonly globalSearchTerm = this.globalSearch.term;
   private readonly debouncedSearchTerm = this.globalSearch.debouncedTerm;
   readonly hasGlobalSearchSignal = this.globalSearch.enabled;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly globalSearchModeSignal = this.globalSearch.searchMode;
   readonly globalSearchPlaceholderSignal = this.globalSearch.placeholder;
   readonly globalSearchClearAriaSignal = this.globalSearch.clearAriaLabel;
   readonly hasGlobalSearchTermSignal = this.globalSearch.hasTerm;
@@ -1111,8 +1093,6 @@ export class TableComponent<T extends object> implements OnDestroy {
     onFilterChange: (payload) => this.filterChange.emit(payload),
   });
 
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly openFilterField = this.filtering.openField;
   readonly activeFiltersSignal = this.filtering.activeFilters;
   readonly hasActiveFiltersSignal = this.filtering.hasActive;
   readonly activeFiltersCountSignal = this.filtering.activeCount;
@@ -1299,13 +1279,7 @@ export class TableComponent<T extends object> implements OnDestroy {
   readonly alwaysVisibleColumns = this.columnUi.alwaysVisible;
   readonly columnVisibilityLabels = this.columnUi.visibilityLabels;
   readonly columnOrderOverride = this.columnUi.orderOverride;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly columnWidthsSignal = this.columnUi.widths;
   readonly isResizingSignal = this.columnUi.isResizing;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly stickyStartColumnsSignal = this.columnUi.stickyStartColumns;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly stickyEndColumnsSignal = this.columnUi.stickyEndColumns;
   readonly hasStickyColumnsSignal = this.columnUi.hasStickyColumns;
   readonly stickySelectionSignal = this.columnUi.stickySelection;
   readonly stickyActionsSignal = this.columnUi.stickyActions;
@@ -1319,10 +1293,6 @@ export class TableComponent<T extends object> implements OnDestroy {
   readonly trackByField: TrackByFunction<ColumnDefinition<T>> = (_, item) => item.field;
   readonly trackByAction: TrackByFunction<ActionItem<T>> = (_, item) => item.key;
   readonly trackByBulkAction: TrackByFunction<BulkActionItem<T>> = (_, item) => item.key;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly trackByPage: TrackByFunction<number> = (_, page) => page;
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly trackByPageSize: TrackByFunction<number> = (_, size) => size;
 
   // Static properties
   private static readonly ACTION_ORDER: readonly ActionType[] = ['view', 'edit', 'delete', 'upload', 'download', 'print'] as const;
@@ -1364,6 +1334,8 @@ export class TableComponent<T extends object> implements OnDestroy {
   } as const;
 
   private static readonly DEFAULT_ACTION_CLASS = 'btn btn-sm btn-ghost';
+  private static readonly BUTTON_COLOR = /^btn-(primary|secondary|accent|neutral|info|success|warning|error|ghost|link)$/;
+  private static readonly BUTTON_SIZE = /^btn-(xs|sm|md|lg|xl)$/;
 
   /** Default export options for bulk export actions */
   // `[lucideIcon]` resolves string names against the kebab-case keys that
@@ -1505,13 +1477,19 @@ export class TableComponent<T extends object> implements OnDestroy {
     this.sorting.sort(field);
   }
 
+  /**
+   * Button classes for an action: the default for its type, plus `buttonClass` / `buttonClasses`. A custom
+   * `btn-<color>` (or `btn-ghost` / `btn-link`) replaces the default color and a custom `btn-<size>` the default
+   * size, so the two never compete; other classes are added.
+   */
   classesFor({ key, config }: ActionItem<T> | BulkActionItem<T>): string {
-    const baseClass = TableComponent.ACTION_CLASSES[key] || TableComponent.DEFAULT_ACTION_CLASS;
-    const configClass = config.buttonClass || '';
-    const transitionClasses = 'transition-colors duration-200';
-    const classes = [baseClass, configClass, transitionClasses, ...(config.buttonClasses || [])].filter(Boolean);
-
-    return classes.join(' ');
+    const custom = [config.buttonClass ?? '', ...(config.buttonClasses ?? [])].join(' ').split(/\s+/).filter(Boolean);
+    const replacesColor = custom.some((c) => TableComponent.BUTTON_COLOR.test(c));
+    const replacesSize = custom.some((c) => TableComponent.BUTTON_SIZE.test(c));
+    const base = (TableComponent.ACTION_CLASSES[key] || TableComponent.DEFAULT_ACTION_CLASS)
+      .split(' ')
+      .filter((c) => !(replacesColor && TableComponent.BUTTON_COLOR.test(c)) && !(replacesSize && TableComponent.BUTTON_SIZE.test(c)));
+    return [...base, 'transition-colors duration-200', ...custom].join(' ');
   }
 
   /** Check if a bulk action should render as a dropdown */
@@ -1760,16 +1738,6 @@ export class TableComponent<T extends object> implements OnDestroy {
     return this.selection.isIndeterminate(row);
   }
 
-  /** Get the rendered cell HTML for use in tree-cell-content */
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  getCellDisplay(row: T, column: ColumnDefinition<T>): string {
-    const sync = this.getCellDisplaySync(row, column);
-    if (sync) {
-      return sync.isHtml ? (sync.safeHtml as string) : sync.value;
-    }
-    return '';
-  }
-
   // ============================================================================
   // Sticky / Resize Methods (thin forwarders to ColumnUiController)
   // ============================================================================
@@ -1957,8 +1925,6 @@ export class TableComponent<T extends object> implements OnDestroy {
     displayData: this.displayDataSignal,
   });
 
-  /** @deprecated Not used by the component; kept for API compatibility and scheduled for removal in 0.5. */
-  readonly hasAggregateFooterSignal = this.footer.hasAggregateFooter;
   readonly hasFooterRowsSignal = this.footer.hasFooterRows;
   readonly hasFooterSignal = this.footer.hasFooter;
   readonly footerColumnSets = this.footer.columnSets;

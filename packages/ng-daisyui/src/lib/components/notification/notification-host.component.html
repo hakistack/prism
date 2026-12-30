@@ -1,7 +1,12 @@
-<div [class]="containerClass()" role="region" aria-live="polite" [attr.aria-label]="labels().regionAriaLabel">
-  <div [class]="stackClass()">
-    @for (notification of service.notifications(); track notification.id) {
-      <hk-notification-item [notification]="notification" [labels]="labels()" />
-    }
-  </div>
+<!-- One live region; each position's stack is fixed to the viewport, so the region itself takes no space. -->
+<div role="region" aria-live="polite" [attr.aria-label]="labels().regionAriaLabel">
+  @for (stack of stacks(); track stack.position) {
+    <div [class]="stack.containerClass" [attr.data-position]="stack.position">
+      <div [class]="stack.stackClass">
+        @for (notification of stack.items; track notification.id) {
+          <hk-notification-item [notification]="notification" [labels]="labels()" />
+        }
+      </div>
+    </div>
+  }
 </div>

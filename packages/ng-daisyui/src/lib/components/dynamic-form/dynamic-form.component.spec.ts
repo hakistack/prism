@@ -752,21 +752,21 @@ describe('DynamicFormComponent', () => {
       fixture.componentRef.setInput('config', simpleConfig([field.text('name', 'Name')], { layout: 'horizontal', labelWidth: 'lg' }));
       fixture.detectChanges();
 
-      expect(component.labelWidthClass()).toBe('w-1/3');
+      expect(component.labelWidthClass()).toBe('sm:w-1/3');
     });
 
     it('should apply sm label width', () => {
       fixture.componentRef.setInput('config', simpleConfig([field.text('name', 'Name')], { layout: 'horizontal', labelWidth: 'sm' }));
       fixture.detectChanges();
 
-      expect(component.labelWidthClass()).toBe('w-1/6');
+      expect(component.labelWidthClass()).toBe('sm:w-1/6');
     });
 
     it('should apply xl label width', () => {
       fixture.componentRef.setInput('config', simpleConfig([field.text('name', 'Name')], { layout: 'horizontal', labelWidth: 'xl' }));
       fixture.detectChanges();
 
-      expect(component.labelWidthClass()).toBe('w-2/5');
+      expect(component.labelWidthClass()).toBe('sm:w-2/5');
     });
 
     it('should include form-horizontal class for horizontal layout', () => {
@@ -810,8 +810,24 @@ describe('DynamicFormComponent', () => {
       fixture.componentRef.setInput('config', simpleConfig([f], { layout: 'grid', gridColumns: 12 }));
       fixture.detectChanges();
 
-      const classes = component.getFieldContainerClasses(f);
-      expect(classes).toContain('col-span-6');
+      // A 12-column grid is 1 column on a phone, 6 from md and 12 from lg; the field keeps half the row.
+      expect(component.getFieldContainerClasses(f).split(' ')).toEqual(['col-span-1', 'md:col-span-3', 'lg:col-span-6']);
+    });
+
+    it('keeps the previous share when a breakpoint cannot divide the row exactly', () => {
+      const f = field.text('name', 'Name', { colSpan: 2 });
+      fixture.componentRef.setInput('config', simpleConfig([f], { layout: 'grid', gridColumns: 6 }));
+      fixture.detectChanges();
+      // gridColumns 6 → 1 / 2 (md) / 3 (lg) / 6 (xl) columns. A third of the row: full on a phone, still full at md
+      // (2 columns cannot hold a third), 1 of 3 at lg, 2 of 6 at xl.
+      expect(component.getFieldContainerClasses(f).split(' ')).toEqual(['col-span-1', 'md:col-span-2', 'lg:col-span-1', 'xl:col-span-2']);
+    });
+
+    it('spans the full row when a numeric colSpan covers the whole grid', () => {
+      const f = field.text('name', 'Name', { colSpan: 2 });
+      fixture.componentRef.setInput('config', simpleConfig([f], { layout: 'grid', gridColumns: 2 }));
+      fixture.detectChanges();
+      expect(component.getFieldContainerClasses(f)).toBe('col-span-full');
     });
 
     it('should apply responsive colSpan classes', () => {
@@ -819,10 +835,8 @@ describe('DynamicFormComponent', () => {
       fixture.componentRef.setInput('config', simpleConfig([f], { layout: 'grid', gridColumns: 12 }));
       fixture.detectChanges();
 
-      const classes = component.getFieldContainerClasses(f);
-      expect(classes).toContain('col-span-12');
-      expect(classes).toContain('md:col-span-6');
-      expect(classes).toContain('lg:col-span-4');
+      // Values count the 12 configured columns: full row on a phone, half (3 of 6) at md, a third (4 of 12) at lg.
+      expect(component.getFieldContainerClasses(f).split(' ')).toEqual(['col-span-1', 'md:col-span-3', 'lg:col-span-4']);
     });
 
     it('should apply responsive colSpan classes for all breakpoints', () => {
@@ -830,13 +844,22 @@ describe('DynamicFormComponent', () => {
       fixture.componentRef.setInput('config', simpleConfig([f], { layout: 'grid', gridColumns: 12 }));
       fixture.detectChanges();
 
-      const classes = component.getFieldContainerClasses(f);
-      expect(classes).toContain('col-span-12');
-      expect(classes).toContain('sm:col-span-6');
-      expect(classes).toContain('md:col-span-4');
-      expect(classes).toContain('lg:col-span-3');
-      expect(classes).toContain('xl:col-span-2');
-      expect(classes).toContain('2xl:col-span-1');
+      // sm still has one column, so sm: 6 stays the full row.
+      expect(component.getFieldContainerClasses(f).split(' ')).toEqual([
+        'col-span-1',
+        'md:col-span-2',
+        'lg:col-span-3',
+        'xl:col-span-2',
+        '2xl:col-span-1',
+      ]);
+    });
+
+    it('converts responsive values to the columns each breakpoint has', () => {
+      const f = field.text('name', 'Name', { colSpan: { default: 1, md: 2, lg: 3 } });
+      fixture.componentRef.setInput('config', simpleConfig([f], { layout: 'grid', gridColumns: 4 }));
+      fixture.detectChanges();
+      // gridColumns 4 → 1 / 2 (md) / 4 (lg) columns: full row, half (1 of 2) at md, 3 of 4 at lg.
+      expect(component.getFieldContainerClasses(f).split(' ')).toEqual(['col-span-1', 'lg:col-span-3']);
     });
 
     it('should apply width classes in non-grid layout', () => {

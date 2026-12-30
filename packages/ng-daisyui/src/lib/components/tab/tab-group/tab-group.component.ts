@@ -23,6 +23,10 @@ function toKebabCase(name: string): string {
     .toLowerCase();
 }
 
+/**
+ * Accessible tab list (`hk-tab-group`) that shows one `hk-tab-panel` at a time; keyboard support from
+ * `@angular/aria`.
+ */
 @Component({
   selector: 'hk-tab-group',
   imports: [CommonModule, LucideDynamicIcon, Tabs, TabList, Tab, TabPanel, TabContent],

@@ -56,3 +56,27 @@ describe('NotificationItemComponent auto-dismiss', () => {
     expect(service.notifications()[0]?.dismissing ?? true).toBe(true);
   });
 });
+
+describe('NotificationHostComponent positions', () => {
+  it('renders a notification at its own position and the rest at the configured default', () => {
+    TestBed.configureTestingModule({ imports: [NotificationHostComponent] });
+    const fixture = TestBed.createComponent(NotificationHostComponent);
+    const service = TestBed.inject(NotificationService);
+    fixture.detectChanges();
+
+    service.show({ title: 'Default', duration: 0 });
+    service.show({ title: 'Bottom', duration: 0, position: 'bottom-left' });
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const stacks = Array.from(root.querySelectorAll<HTMLElement>('[data-position]'));
+    expect(stacks.map((s) => s.dataset['position'])).toEqual(['top-right', 'bottom-left']);
+    expect(stacks[0].textContent).toContain('Default');
+    expect(stacks[1].textContent).toContain('Bottom');
+    expect(stacks[1].className).toContain('items-end');
+    expect(stacks[1].className).toContain('justify-start');
+    expect(stacks[1].firstElementChild?.className).toContain('flex-col-reverse');
+    // Still a single live region.
+    expect(root.querySelectorAll('[aria-live]').length).toBe(1);
+  });
+});

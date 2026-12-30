@@ -9,7 +9,7 @@ export type { PdfTaskPriority } from './worker-queue';
  * exactly one production implementation — {@link PdfiumEngine} (PDFium via Rust
  * → WASM, running in a worker) — the interface exists so the component stays
  * unit-testable with a mock. This is NOT a fallback/registry; pd​f.js is being
- * removed entirely (see `PDFIUM_ENGINE.md`).
+ * removed entirely (see `docs/architecture/rust-engine/pdfium.md`).
  *
  * Phase 1 scaffold: the surface mirrors what the component needs (pages, sizes,
  * raster, later text/outline/annotations). The worker that backs it is built

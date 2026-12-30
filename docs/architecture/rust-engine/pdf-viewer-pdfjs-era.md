@@ -1,6 +1,6 @@
 # Rust/WASM Engine for `hk-pdf-viewer`
 
-> ⚠️ **OBSOLETO (2026-10-12).** Escrito cuando pdf.js rasterizaba ("PDF.js stays"). Hoy el motor es PDFium (ver [`PDFIUM_ENGINE.md`](./PDFIUM_ENGINE.md)) y la hoja de ruta está en [`REFACTOR_PLAN.md`](./REFACTOR_PLAN.md). Se conserva solo como historia.
+> ⚠️ **OBSOLETO (2026-10-12).** Escrito cuando pdf.js rasterizaba ("PDF.js stays"). Hoy el motor es PDFium (ver [`pdfium.md`](./pdfium.md)) y la hoja de ruta está en [`../../plans/pdf-viewer-refactor.md`](../../plans/pdf-viewer-refactor.md). Se conserva solo como historia.
 
 > Goal: replace the JS-side full-document text search with a Rust/WASM kernel. Everything else (rendering, virtualization, DOM) stays in TS — PDF.js already does the rasterization in optimized C++/WASM.
 
@@ -172,7 +172,7 @@ Keep the current `runSearch` as `js-fallback.ts`. Service auto-selects when `mod
 ## 7. Performance targets
 
 > **Projected, not measured.** Only `<hk-table>` has live measured numbers
-> (see `table/RUST_ENGINE.md` §10) — for single-column text-contains the
+> (see `table.md` §10) — for single-column text-contains the
 > kernel speedup was a more modest 1.5–3×. The PDF-search projections below
 > are higher because (a) PDF text scans are typically over much larger
 > haystacks (10K-100K chars per page × hundreds of pages) where the WASM

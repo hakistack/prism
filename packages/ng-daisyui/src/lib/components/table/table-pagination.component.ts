@@ -59,6 +59,9 @@ const DEFAULT_LABELS: ResolvedPaginationLabels = {
   pageOfTotal: (current, total) => `Page ${current} of ${total}`,
 };
 
+/**
+ * Pagination bar for `hk-table`: page buttons, page size and cursor (next / previous) modes.
+ */
 @Component({
   selector: 'hk-table-pagination',
   imports: [CommonModule, LucideChevronsLeft, LucideChevronLeft, LucideChevronRight, LucideChevronsRight],

@@ -20,6 +20,9 @@ interface TreeEngineExports {
   };
 }
 
+/**
+ * Lazy gateway to the WASM tree engine used by `hk-tree` for large trees; the module loads on first use.
+ */
 @Injectable({ providedIn: 'root' })
 export class TreeEngineService {
   private readonly wasmUrl = inject(HK_TABLE_ENGINE_WASM_URL);

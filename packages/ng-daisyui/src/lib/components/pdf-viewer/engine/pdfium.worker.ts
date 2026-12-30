@@ -7,7 +7,7 @@
  * outlines itself (no DOM `FontFace`), text renders correctly here — the exact
  * thing pd​f.js could not do in a worker.
  *
- * Bootstrap (per pdfium-render's WASM contract — see PDFIUM_ENGINE.md §9a):
+ * Bootstrap (per pdfium-render's WASM contract — see docs/architecture/rust-engine/pdfium.md §9a):
  *   1. Load the vendored **emscripten** PDFium module (`pdfium.js` → `pdfium.wasm`).
  *   2. Init our `pdf_engine` wasm-bindgen glue.
  *   3. Call `initialize_pdfium_render(pdfiumModule, ourModule, debug)` to wire

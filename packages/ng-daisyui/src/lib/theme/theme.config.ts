@@ -45,6 +45,10 @@ export const HK_THEME = new InjectionToken<HkThemeConfig>('HK_THEME', {
   factory: () => DAISYUI_V5,
 });
 
+/**
+ * Selects which daisyUI generation the components target (`'daisyui-v5'` by default, `'daisyui-v4'` for Tailwind 3
+ * apps).
+ */
 export function provideHkTheme(themeId: HkThemeId): EnvironmentProviders {
   return makeEnvironmentProviders([{ provide: HK_THEME, useValue: THEME_MAP[themeId] }]);
 }

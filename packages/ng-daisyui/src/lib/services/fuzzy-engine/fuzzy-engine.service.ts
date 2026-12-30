@@ -19,6 +19,10 @@ interface FuzzyEngineExports {
   };
 }
 
+/**
+ * Lazy gateway to the WASM fuzzy-search engine shared by `hk-select`, tables and trees; the module loads on first
+ * use and is reused.
+ */
 @Injectable({ providedIn: 'root' })
 export class FuzzyEngineService {
   private readonly wasmUrl = inject(HK_TABLE_ENGINE_WASM_URL);

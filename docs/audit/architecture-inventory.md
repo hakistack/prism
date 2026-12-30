@@ -2,7 +2,7 @@
 
 Audit date: 2026-11-13 · Package version: 0.3.0 (51 unreleased commits on `main`) · Angular 21.2 · daisyUI 5.5 · Tailwind 4.2
 
-All paths are relative to `projects/hakistack/ng-daisyui/src/lib/` unless stated otherwise. Every finding was produced
+All paths are relative to `packages/ng-daisyui/src/lib/` unless stated otherwise. Every finding was produced
 from the source, from the built artifact in `dist/`, or from a real consumer build (`scripts/consumer-smoke.mjs`).
 Findings marked **Fixed** were corrected in this pass; the rest are tracked in [Remaining work](#remaining-work).
 
@@ -78,7 +78,7 @@ Severity: **Critical** = consumers break or data is at risk · **High** = wrong 
 | `lib/helpers/` (pagination helper 477 lines, base-list-params) | not in `public-api.ts`, no importers; looks like an unfinished consumer feature | Decision: export or delete (backlog #3) |
 | `lib/utils/list.ts` (`List<T>`, 188 lines) | no importers | **Deleted** |
 | `dialog-wrapper/dialog-wrapper.component.spec.ts.bak` | backup file | **Deleted** |
-| ~18 unused `TableComponent` members (`openFilterPos`, `columnWidthsSignal`, `trackByPage`, `getCellDisplay`, …) and `rowHasChildren` | grid audit §4 | `rowHasChildren` **deleted**; members `@deprecated`, removal in 0.5 |
+| ~18 unused `TableComponent` members (`openFilterPos`, `columnWidthsSignal`, `trackByPage`, `getCellDisplay`, …) and `rowHasChildren` | grid audit §4 | **Deleted** (`rowHasChildren` in 0.4.0; the 16 deprecated members for 0.5.0) |
 | `createWizard` (`dynamic-form.helpers.ts:840`) | not exported, no callers | **Deleted** |
 | Rust `save_document` + worker `'save'` path | real save path is the TS writer | **Deleted** (with the other unused Rust exports: `form_fields`, `set_field_value`, `delete_page`, `insert_blank_page`, `set_page_rotation`); the shipped WASM drops them on the next `npm run build:engine` |
 | pdf.js remnants (`angular.json` `prebundle.exclude: ["pdfjs-dist"]`, demo copy) | no `pdfjs-dist` dependency | **Deleted** |

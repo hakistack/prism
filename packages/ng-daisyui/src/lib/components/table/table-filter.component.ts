@@ -121,6 +121,9 @@ const STRATEGIES: Record<FilterType, FilterStrategy> = {
   dateRange: { defaultOp: 'between', forceOp: 'between', operators: [] },
 };
 
+/**
+ * Column filter popover for `hk-table` (text, number, date, select…); used by the table header.
+ */
 @Component({
   selector: 'hk-table-filter',
   imports: [FormsModule, LucideX, LucideCheck, SelectComponent, DatepickerComponent],

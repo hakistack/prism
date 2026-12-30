@@ -2,6 +2,9 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 
 import { LucideSearch, LucideX } from '@lucide/angular';
 
+/**
+ * Search box that filters every `hk-table` column at once; used by the table toolbar.
+ */
 @Component({
   selector: 'hk-table-global-search',
   imports: [LucideSearch, LucideX],

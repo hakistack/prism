@@ -2166,6 +2166,28 @@ describe('TableComponent', () => {
       expect(classes).toContain('extra-a');
       expect(classes).toContain('extra-b');
     });
+
+    it('lets a custom btn color / size replace the type default instead of competing with it', () => {
+      const config = buildConfig({
+        visible: ['name'],
+        actions: [
+          { type: 'delete', label: 'Delete', action: () => {}, buttonClass: 'btn-outline btn-warning btn-xs' },
+          { type: 'view', label: 'View', action: () => {}, buttonClasses: ['btn-outline'] },
+        ],
+      });
+      fixture.componentRef.setInput('config', config);
+      fixture.componentRef.setInput('data', SAMPLE_DATA);
+      fixture.detectChanges();
+
+      const classesOf = (key: string) => component.classesFor(component.actionListSignal().find((a) => a.key === key)!).split(' ');
+      const del = classesOf('delete');
+      const view = classesOf('view');
+      expect(del).toEqual(expect.arrayContaining(['btn', 'btn-outline', 'btn-warning', 'btn-xs']));
+      expect(del).not.toContain('btn-error');
+      expect(del).not.toContain('btn-sm');
+      // A style modifier alone keeps the type's color and size.
+      expect(view).toEqual(expect.arrayContaining(['btn', 'btn-sm', 'btn-secondary', 'btn-outline']));
+    });
   });
 
   // =========================================================================

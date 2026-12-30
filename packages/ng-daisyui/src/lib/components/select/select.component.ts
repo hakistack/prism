@@ -23,6 +23,8 @@ import { createFuseCache, FuseCache } from '../../utils/fuse-cache';
 import { FuzzyEngineService, FuzzyHandle } from '../../services';
 import { HK_THEME } from '../../theme/theme.config';
 import type { SelectOption as BaseSelectOption } from './select.types';
+import { injectLabels } from '../../utils/labels-source';
+import { DEFAULT_SELECT_LABELS, HK_SELECT_LABELS, ResolvedSelectLabels } from './select.labels';
 
 /** The option shape `hk-select` works with: string values. */
 export type SelectOption = BaseSelectOption<string>;
@@ -56,6 +58,10 @@ function isTextEntry(target: EventTarget | null): boolean {
   return target instanceof HTMLInputElement && !target.readOnly && (target.type === 'text' || target.type === 'search');
 }
 
+/**
+ * Dropdown select (`hk-select`): single or multiple values, search, groups, chips and virtual scrolling; works as a
+ * form control. Text comes from `provideHkSelectLabels`.
+ */
 @Component({
   selector: 'hk-select',
   imports: [ScrollingModule, ReactiveFormsModule, FormsModule, OverlayModule],
@@ -107,8 +113,10 @@ export class SelectComponent implements ControlValueAccessor, OnDestroy {
   readonly allowClear = input<boolean>(true);
   readonly virtualScroll = input<boolean>(false);
   readonly enableSearch = input<boolean>(false);
-  readonly placeholder = input<string>('Select an option');
-  readonly searchPlaceholder = input<string>('Search options...');
+  /** Trigger placeholder. Default: `provideHkSelectLabels` → "Select an option". */
+  readonly placeholder = input<string | undefined>();
+  /** Search field placeholder. Default: `provideHkSelectLabels` → "Search options...". */
+  readonly searchPlaceholder = input<string | undefined>();
   readonly disabled = input<boolean>(false);
 
   // Multi-select inputs
@@ -117,12 +125,32 @@ export class SelectComponent implements ControlValueAccessor, OnDestroy {
   readonly showSelectAll = input<boolean>(true);
   readonly chipDisplay = input<boolean>(true);
   readonly maxChipsVisible = input<number>(3);
-  readonly selectAllLabel = input<string>('Select All');
-  readonly clearAllLabel = input<string>('Clear All');
-  readonly selectedSuffix = input<string>('selected');
-  readonly noOptionsFoundLabel = input<string>('No options found');
-  readonly clearSearchLabel = input<string>('Clear search');
-  readonly noOptionsAvailableLabel = input<string>('No options available');
+  // Text inputs override `provideHkSelectLabels` (then the English defaults) for one select.
+  readonly selectAllLabel = input<string | undefined>();
+  readonly clearAllLabel = input<string | undefined>();
+  /** Word after the selection count ("3 selected"). Prefer `SelectLabels.selectedCount` for other word orders. */
+  readonly selectedSuffix = input<string | undefined>();
+  readonly noOptionsFoundLabel = input<string | undefined>();
+  readonly clearSearchLabel = input<string | undefined>();
+  readonly noOptionsAvailableLabel = input<string | undefined>();
+
+  private readonly userLabels = injectLabels(HK_SELECT_LABELS);
+  /** Resolved text: per-select inputs, then `provideHkSelectLabels`, then English. */
+  protected readonly labels = computed<ResolvedSelectLabels>(() => {
+    const base: ResolvedSelectLabels = { ...DEFAULT_SELECT_LABELS, ...this.userLabels() };
+    const suffix = this.selectedSuffix();
+    return {
+      ...base,
+      placeholder: this.placeholder() ?? base.placeholder,
+      searchPlaceholder: this.searchPlaceholder() ?? base.searchPlaceholder,
+      selectAll: this.selectAllLabel() ?? base.selectAll,
+      clearAll: this.clearAllLabel() ?? base.clearAll,
+      selectedCount: suffix != null ? (count: number) => `${count} ${suffix}` : base.selectedCount,
+      noOptionsFound: this.noOptionsFoundLabel() ?? base.noOptionsFound,
+      clearSearch: this.clearSearchLabel() ?? base.clearSearch,
+      noOptionsAvailable: this.noOptionsAvailableLabel() ?? base.noOptionsAvailable,
+    };
+  });
 
   // Size and color inputs (daisyUI variants)
   readonly size = input<SelectSize>('md');

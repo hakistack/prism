@@ -26,6 +26,10 @@ interface TableEngineExports {
   engine_version: () => string;
 }
 
+/**
+ * Lazy gateway to the WASM table engine (sorting, filtering and aggregates on large client-side datasets); the
+ * module loads on first use.
+ */
 @Injectable({ providedIn: 'root' })
 export class TableEngineService {
   private readonly wasmUrl = inject(HK_TABLE_ENGINE_WASM_URL);

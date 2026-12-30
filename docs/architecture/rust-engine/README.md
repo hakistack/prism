@@ -8,15 +8,15 @@ This is the index for the per-component Rust engine plans, plus a record of whic
 
 | Component | ROI | Plan |
 |-----------|-----|------|
-| `table` *(DataGrid)* | **High** — full DataGrid: filter / search / sort / tree / group / aggregate / inline edit / column reorder+resize / sticky cols / row reorder / master-detail / export. Most leverage of any component. | [`table/RUST_ENGINE.md`](table/RUST_ENGINE.md) |
-| `pdf-viewer` | **High** — full-document substring search per keystroke on multi-MB PDFs | [`pdf-viewer/RUST_ENGINE.md`](pdf-viewer/RUST_ENGINE.md) |
-| `tree` | **High** — recursive filter/flatten/cascade on trees of thousands of nodes | [`tree/RUST_ENGINE.md`](tree/RUST_ENGINE.md) |
-| `command-palette` | **High** (with select) — Fuse.js per keystroke on potentially large item sets | [`command-palette/RUST_ENGINE.md`](command-palette/RUST_ENGINE.md) |
-| `select` | **High** (shares engine) — same Fuse.js bottleneck, different host | [`select/RUST_ENGINE.md`](select/RUST_ENGINE.md) |
+| `table` *(DataGrid)* | **High** — full DataGrid: filter / search / sort / tree / group / aggregate / inline edit / column reorder+resize / sticky cols / row reorder / master-detail / export. Most leverage of any component. | [`table.md`](table.md) |
+| `pdf-viewer` | **High** — full-document substring search per keystroke on multi-MB PDFs | [`pdf-viewer-pdfjs-era.md`](pdf-viewer-pdfjs-era.md) |
+| `tree` | **High** — recursive filter/flatten/cascade on trees of thousands of nodes | [`tree.md`](tree.md) |
+| `command-palette` | **High** (with select) — Fuse.js per keystroke on potentially large item sets | [`command-palette.md`](command-palette.md) |
+| `select` | **High** (shares engine) — same Fuse.js bottleneck, different host | [`select.md`](select.md) |
 
 ### Workspace architecture
 
-All Rust code lives in a single Cargo workspace, `hakistack-engine/`, sitting at the repo root next to `projects/`. Two crates own infrastructure; the rest are feature engines that depend on `engine-core`:
+All Rust code lives in a single Cargo workspace, `hakistack-engine/`, sitting at the repo root next to `packages/`. Two crates own infrastructure; the rest are feature engines that depend on `engine-core`:
 
 - **`engine-core`** — pure Rust primitives shared by every engine: Unicode-aware string folding, bitsets, tree arenas (`parent_of` / `first_child` / `next_sibling` / Euler tour), `memmem` wrappers, FxHash aliases, `Uint32Array` result encoders. No `wasm-bindgen` dep, so it's testable with plain `cargo test`.
 - **`engine-wasm`** — single `wasm-bindgen` umbrella that re-exports every engine through one .wasm bundle, published as the npm package `@hakistack/engine`.
@@ -108,7 +108,7 @@ These are the constants — every per-component doc applies them.
 
 ```
 ui-library-workspace/
-├── projects/                          # Angular workspace (unchanged)
+├── packages/                          # Published libraries
 │   └── hakistack/ng-daisyui/
 │       └── src/lib/
 │           ├── components/            # engine adapters live as services here
@@ -129,8 +129,8 @@ ui-library-workspace/
 ```
 
 Notes:
-- `hakistack-engine/` sits at the workspace root, **not** under `projects/`. It's not Angular code, it doesn't go through `ng-packagr`, and `wasm-pack` builds it independently.
-- `scripts/build-wasm.mjs` runs `wasm-pack build --target web crates/engine-wasm`, then copies the output into `projects/hakistack/ng-daisyui/src/lib/wasm/` for development, or publishes `@hakistack/engine` to the registry for releases. Reuses the existing `scripts/` convention rather than introducing a new `tools/`.
+- `hakistack-engine/` sits at the workspace root, **not** under `packages/`. It's not Angular code, it doesn't go through `ng-packagr`, and `wasm-pack` builds it independently.
+- `scripts/build-wasm.mjs` runs `wasm-pack build --target web crates/engine-wasm`, then copies the output into `packages/ng-daisyui/src/lib/wasm/` for development, or publishes `@hakistack/engine` to the registry for releases. Reuses the existing `scripts/` convention rather than introducing a new `tools/`.
 - `engine-core` is testable natively (`cargo test -p engine-core`) without the WASM toolchain, which keeps the inner-loop fast.
 - The Angular library lazy-imports `@hakistack/engine` on first use of any engine-backed feature; apps not using engine-backed components never pay the bundle cost.
 

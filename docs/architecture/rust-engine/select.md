@@ -1,6 +1,6 @@
 # Rust/WASM Engine for `hk-select`
 
-> Goal: replace Fuse.js for the select dropdown's per-keystroke fuzzy search. **Shares the same Rust module (`search-engine::fuzzy`) as `hk-command-palette`** — see `command-palette/RUST_ENGINE.md` for the engine details. This doc covers the select-specific wiring.
+> Goal: replace Fuse.js for the select dropdown's per-keystroke fuzzy search. **Shares the same Rust module (`search-engine::fuzzy`) as `hk-command-palette`** — see `command-palette.md` for the engine details. This doc covers the select-specific wiring.
 
 ---
 
@@ -42,7 +42,7 @@
 └──────────────────────────────────────────────────────────┘
 ```
 
-The engine is identical to the one described in `command-palette/RUST_ENGINE.md` (§3-5). The only thing that differs is what `SelectComponent` does with the result.
+The engine is identical to the one described in `command-palette.md` (§3-5). The only thing that differs is what `SelectComponent` does with the result.
 
 ---
 
@@ -88,7 +88,7 @@ Stays in TS as `highlightMatch()` at `:474-482`. The engine could return char-po
 
 ## 4. Performance targets
 
-> **Projected, not measured.** See `command-palette/RUST_ENGINE.md` for the
+> **Projected, not measured.** See `command-palette.md` for the
 > same caveat — only `<hk-table>` has live measured numbers in
 > `/engine-stress` today. Numbers below are design targets; verify on your
 > own data.
@@ -151,6 +151,6 @@ The select adoption is downstream of the palette's; the palette is the engine's 
 
 ## 9. See also
 
-- `command-palette/RUST_ENGINE.md` — engine architecture, data model, WASM API, algorithms
-- `tree/RUST_ENGINE.md` — same indices-not-rows pattern applied to hierarchical data
-- `table/RUST_ENGINE.md` — the most complete example of this pattern
+- `command-palette.md` — engine architecture, data model, WASM API, algorithms
+- `tree.md` — same indices-not-rows pattern applied to hierarchical data
+- `table.md` — the most complete example of this pattern

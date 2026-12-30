@@ -258,6 +258,8 @@ export type { CountryCode } from 'libphonenumber-js';
 export { SelectComponent } from './lib/components/select/select.component';
 export type { SelectOption } from './lib/components/select/select.types';
 export type { SelectSize, SelectColor, SelectValue, SelectOptionGroup } from './lib/components/select/select.component';
+export { provideHkSelectLabels, DEFAULT_SELECT_LABELS } from './lib/components/select/select.labels';
+export type { SelectLabels, ResolvedSelectLabels } from './lib/components/select/select.labels';
 
 // Datepicker
 export { DatepickerComponent } from './lib/components/datepicker/datepicker.component';

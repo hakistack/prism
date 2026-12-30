@@ -41,7 +41,7 @@ export async function createPdfiumWorker(): Promise<{ worker: Worker; revoke: ()
   if (!PDFIUM_WORKER_SRC) {
     throw new Error(
       'PDFium worker not built. Run `npm run fetch:pdfium` to vendor the binary, ' +
-        '`npm run build:engine`, then `npm run build` (build-pdfium-worker.mjs). See PDFIUM_ENGINE.md §11.',
+        '`npm run build:engine`, then `npm run build` (build-pdfium-worker.mjs). See docs/architecture/rust-engine/pdfium.md §11.',
     );
   }
   const blob = new Blob([PDFIUM_WORKER_SRC], { type: 'text/javascript' });

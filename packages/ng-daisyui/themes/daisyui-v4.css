@@ -78,3 +78,38 @@
    ===================================================== */
 
 /* form-control provided flex-col in v4; not needed now but harmless */
+
+/* =====================================================
+   daisyUI 5 modifiers the library uses that daisyUI 4 lacks
+   (`input-xl`, `input-neutral`, `menu-xl`). One step up from the
+   v4 `-lg` sizes; colours use the v4 theme variables.
+   ===================================================== */
+
+.input-xl {
+  height: 4.5rem;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+  font-size: 1.375rem;
+  line-height: 2rem;
+}
+
+.input-neutral {
+  --tw-border-opacity: 1;
+  border-color: var(--fallback-n, oklch(var(--n) / var(--tw-border-opacity)));
+}
+.input-neutral:focus,
+.input-neutral:focus-within {
+  --tw-border-opacity: 1;
+  border-color: var(--fallback-n, oklch(var(--n) / var(--tw-border-opacity)));
+  outline-color: var(--fallback-n, oklch(var(--n) / 1));
+}
+
+.menu-xl :where(li:not(.menu-title) > *:not(ul, details, .menu-title)),
+.menu-xl :where(li:not(.menu-title) > details > summary:not(.menu-title)) {
+  padding: 0.875rem 1.75rem;
+  font-size: 1.25rem;
+  line-height: 1.875rem;
+}
+.menu-xl .menu-title {
+  padding: 1rem 2rem;
+}

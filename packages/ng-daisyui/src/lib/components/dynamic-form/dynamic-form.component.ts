@@ -44,6 +44,10 @@ import { FormUtils } from './dynamic-form.utils';
 import { TimepickerComponent } from '../timepicker/timepicker.component';
 import { injectLabels } from '../../utils/labels-source';
 
+/**
+ * Renders a form from a `createForm()` config (`hk-dynamic-form`): fields, layouts, wizard steps, conditional logic
+ * and auto-save. It has no buttons; drive it with the controller (`submit()`, `reset()`).
+ */
 @Component({
   selector: 'hk-dynamic-form',
   imports: [
@@ -346,7 +350,7 @@ export class DynamicFormComponent {
 
   readonly labelWidthClass = computed(() => {
     const width = this.config().labelWidth || 'md';
-    return DynamicFormComponent.LABEL_WIDTH_CLASSES.get(width) || 'w-1/4';
+    return DynamicFormComponent.LABEL_WIDTH_CLASSES.get(width) || 'sm:w-1/4';
   });
 
   constructor() {
@@ -793,7 +797,7 @@ export class DynamicFormComponent {
 
     if (layout === 'grid') {
       // Grid layout: use colSpan
-      classes.push(this.getColSpanClasses(field.colSpan));
+      classes.push(this.getColSpanClasses(field.colSpan, this.config().gridColumns || 2));
     } else if (layout === 'horizontal' || layout === 'vertical') {
       // Flex layouts: use width property
       const widthClass = field.width ? DynamicFormComponent.FIELD_WIDTH_CLASSES.get(field.width) || 'w-full' : 'w-full';
@@ -807,36 +811,44 @@ export class DynamicFormComponent {
     return classes.filter(Boolean).join(' ');
   }
 
-  /** Get colSpan classes for grid layout (supports responsive values) */
-  private getColSpanClasses(colSpan?: number | ResponsiveColSpan): string {
+  /**
+   * Get colSpan classes for grid layout (supports responsive values).
+   *
+   * `colSpan` counts columns of the configured grid (`gridColumns`), but the grid collapses on small screens
+   * (`gridColumns: 12` is 1 column on a phone, 6 from `md` and 12 from `lg`), and a span wider than the grid at some
+   * breakpoint would add implicit columns. So a span — a number, or the value a responsive object gives at that
+   * breakpoint — is converted to the grid's actual columns: the exact share when the column count allows it (6 of 12 →
+   * 3 of 6 at `md`), otherwise the share it had at the previous breakpoint (the full row on a phone). Fields that
+   * share a row never overflow into the next one.
+   */
+  private getColSpanClasses(colSpan: number | ResponsiveColSpan | undefined, gridColumns: number): string {
     if (!colSpan) return 'col-span-full';
+    if (typeof colSpan === 'number' && colSpan >= gridColumns) return 'col-span-full';
 
-    if (typeof colSpan === 'number') {
-      return DynamicFormComponent.COL_SPAN_CLASSES.get(colSpan) || 'col-span-full';
-    }
-
-    // Responsive colSpan object
+    const gridAt = new Map(DynamicFormComponent.gridColumnsByBreakpoint(gridColumns));
     const classes: string[] = [];
-
-    // Default/base span
-    if (colSpan.default) {
-      classes.push(DynamicFormComponent.COL_SPAN_CLASSES.get(colSpan.default) || '');
+    let columns = 1;
+    let share: number | 'full' = 'full';
+    let requested = gridColumns;
+    let previous = 0;
+    for (const bp of DynamicFormComponent.BREAKPOINTS) {
+      columns = gridAt.get(bp) ?? columns;
+      requested = typeof colSpan === 'number' ? colSpan : ((bp === 'base' ? colSpan.default : colSpan[bp]) ?? requested);
+      const exact = (Math.min(requested, gridColumns) * columns) / gridColumns;
+      if (Number.isInteger(exact) && exact >= 1) share = exact >= columns ? 'full' : exact;
+      const span = share === 'full' ? columns : Math.min(share, columns);
+      if (span === previous) continue;
+      previous = span;
+      const cls =
+        bp === 'base'
+          ? DynamicFormComponent.COL_SPAN_CLASSES.get(span)
+          : DynamicFormComponent.RESPONSIVE_COL_SPAN_CLASSES.get(bp)?.get(span);
+      if (cls) classes.push(cls);
     }
-
-    // Responsive breakpoints
-    const breakpoints: (keyof ResponsiveColSpan)[] = ['sm', 'md', 'lg', 'xl', '2xl'];
-    for (const bp of breakpoints) {
-      const span = colSpan[bp];
-      if (span) {
-        const bpClasses = DynamicFormComponent.RESPONSIVE_COL_SPAN_CLASSES.get(bp);
-        if (bpClasses) {
-          classes.push(bpClasses.get(span) || '');
-        }
-      }
-    }
-
-    return classes.filter(Boolean).join(' ') || 'col-span-full';
+    return classes.join(' ') || 'col-span-full';
   }
+
+  private static readonly BREAKPOINTS = ['base', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 
   /** Get gap class from config */
   private getGapClass(gap?: 'sm' | 'md' | 'lg'): string {
@@ -990,10 +1002,10 @@ export class DynamicFormComponent {
 
   // Label width classes for horizontal layout
   private static readonly LABEL_WIDTH_CLASSES = new Map<string, string>([
-    ['sm', 'w-1/6'],
-    ['md', 'w-1/4'],
-    ['lg', 'w-1/3'],
-    ['xl', 'w-2/5'],
+    ['sm', 'sm:w-1/6'],
+    ['md', 'sm:w-1/4'],
+    ['lg', 'sm:w-1/3'],
+    ['xl', 'sm:w-2/5'],
   ]);
 
   getBaseInputClasses(inputType?: string): string {
@@ -1013,8 +1025,18 @@ export class DynamicFormComponent {
     [9, 'grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-9'],
     [10, 'grid-cols-1 md:grid-cols-2 lg:grid-cols-5 xl:grid-cols-10'],
     [11, 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-11'],
-    [12, 'grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-12'],
+    // 1 → 6 → 12: each step divides the next, so halves, thirds and two-thirds of a row stay exact.
+    [12, 'grid-cols-1 md:grid-cols-6 lg:grid-cols-12'],
   ]);
+
+  /** The column count of a `gridColumns` grid at each breakpoint where it changes, read from `GRID_CLASSES`. */
+  private static gridColumnsByBreakpoint(gridColumns: number): [bp: string, columns: number][] {
+    const classes = DynamicFormComponent.GRID_CLASSES.get(gridColumns) || 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
+    return classes.split(' ').map((token) => {
+      const [bp, cols] = token.includes(':') ? token.split(':') : ['base', token];
+      return [bp, Number(cols.replace('grid-cols-', ''))];
+    });
+  }
 
   private getGridColumns(columns: number): string {
     return DynamicFormComponent.GRID_CLASSES.get(columns) || 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';

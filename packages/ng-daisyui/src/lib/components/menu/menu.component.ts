@@ -53,6 +53,10 @@ function insideClosedGroup(el: HTMLElement): boolean {
   return false;
 }
 
+/**
+ * Vertical or horizontal menu (`hk-menu`) from plain items: links render as site navigation, actions as an ARIA menu
+ * with roving focus.
+ */
 @Component({
   selector: 'hk-menu',
   imports: [NgTemplateOutlet, RouterLink, RouterLinkActive, LucideDynamicIcon, CdkConnectedOverlay],

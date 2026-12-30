@@ -61,6 +61,9 @@ const NAME_OIDS: Record<string, [keyof Omit<DistinguishedName, 'text'>, string]>
 
 const CURVES: Record<string, string> = { '1.2.840.10045.3.1.7': 'P-256', '1.3.132.0.34': 'P-384', '1.3.132.0.35': 'P-521' };
 
+/**
+ * Parses a DER-encoded X.509 certificate into the fields the signature panel shows (subject, issuer, validity, key).
+ */
 export function parseCertificate(raw: Uint8Array): Certificate {
   const cert = parseDer(raw);
   const tbs = cert.children[0];

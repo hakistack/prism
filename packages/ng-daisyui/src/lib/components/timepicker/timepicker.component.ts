@@ -18,6 +18,9 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, NG_VALIDATORS, ValidationError
 import { generateUniqueId } from '../../utils/generate-uuid';
 import { ClockPosition, TimepickerEvent, TimepickerPosition, TimepickerView } from './timepicker.types';
 
+/**
+ * Time picker (`hk-timepicker`) with a clock face and keyboard input, 12 or 24 hours; works as a form control.
+ */
 @Component({
   selector: 'hk-timepicker',
   imports: [CommonModule, OverlayModule],

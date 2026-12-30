@@ -1,6 +1,6 @@
 # PDFium Rendering Engine for `hk-pdf-viewer`
 
-> **Estado (2026-10-12): implementado.** PDFium es el único motor; pdf.js y `pdfjs-dist` se eliminaron (§9g). Este documento es la referencia del motor (build, worker inline, pool, patches vendorizados de pdfium-render §9h). La hoja de ruta del visor/editor está en [`REFACTOR_PLAN.md`](./REFACTOR_PLAN.md).
+> **Estado (2026-10-12): implementado.** PDFium es el único motor; pdf.js y `pdfjs-dist` se eliminaron (§9g). Este documento es la referencia del motor (build, worker inline, pool, patches vendorizados de pdfium-render §9h). La hoja de ruta del visor/editor está en [`../../plans/pdf-viewer-refactor.md`](../../plans/pdf-viewer-refactor.md).
 >
 > **Patches vendorizados de pdfium-render (reaplicar al subir de versión; todos marcados `hakistack patch` en el código):**
 > - `set_value` público en combo/list.
@@ -148,7 +148,7 @@ built in `pdf-render-pool.ts`.
   search-highlight painter (`applyHighlightsForPage`, span walking) adapts to
   these rects.
 - **Search:** feed PDFium's extracted page text into the **existing Rust search
-  engine** (`engine-wasm`'s pdf-search kernel — see `RUST_ENGINE.md`), or use
+  engine** (`engine-wasm`'s pdf-search kernel — see `pdf-viewer-pdfjs-era.md`), or use
   PDFium's own `FPDFText_FindStart`. Either way the highlight overlay + next/prev
   controller methods are unchanged.
 
@@ -353,7 +353,7 @@ machine):**
 
 **Run it:** `npm run build:engine` (needs network for the Rust deps the first time)
 rebuilds all engines incl. `pdf_engine`; artifacts land in
-`projects/hakistack/ng-daisyui/src/lib/wasm/pdf/`.
+`packages/ng-daisyui/src/lib/wasm/pdf/`.
 
 ## 9b. Phase 1 — harness scaffold (2026-06-19)
 

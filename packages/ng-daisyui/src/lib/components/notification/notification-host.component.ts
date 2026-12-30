@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { DEFAULT_NOTIFICATION_LABELS, HK_NOTIFICATION_LABELS, ResolvedNotificationLabels } from './notification.labels';
 import { NotificationItemComponent } from './notification-item.component';
 import { NotificationService } from './notification.service';
-import { NotificationPosition } from './notification.types';
+import { Notification, NotificationPosition } from './notification.types';
 import { injectLabels } from '../../utils/labels-source';
 
 /**
@@ -13,7 +13,8 @@ import { injectLabels } from '../../utils/labels-source';
  *
  * Iterates `NotificationService.notifications()` and delegates rendering
  * to `<hk-notification-item>` per entry. Manages only stack-level layout
- * (position anchor, column alignment, ARIA live region) — per-item
+ * (one stack per position in use — a notification's own `position` wins over
+ * the configured default — column alignment, ARIA live region) — per-item
  * lifecycle (timer, hover-pause, autofocus, action handling) lives in
  * `NotificationItemComponent`.
  *
@@ -47,18 +48,32 @@ export class NotificationHostComponent {
     ...this.userLabels(),
   }));
 
-  /** Outer wrapper alignment classes — derived from the configured position. */
-  readonly containerClass = computed(() => this.containerClassFor(this.service.config.position));
+  /** One stack per position that currently has notifications, the configured default first. */
+  readonly stacks = computed(() => {
+    const byPosition = new Map<NotificationPosition, Notification[]>([[this.service.config.position, []]]);
+    for (const n of this.service.notifications()) {
+      const list = byPosition.get(n.position);
+      if (list) list.push(n);
+      else byPosition.set(n.position, [n]);
+    }
+    return [...byPosition]
+      .filter(([, items]) => items.length > 0)
+      .map(([position, items]) => ({
+        position,
+        items,
+        containerClass: this.containerClassFor(position),
+        stackClass: this.stackClassFor(position),
+      }));
+  });
 
   /**
    * Inner stack alignment. For bottom anchors we reverse the column so the
    * newest notification sits closest to the bottom edge (where the user's
    * eye lands on a stacking-from-the-bottom UI).
    */
-  readonly stackClass = computed(() => {
-    const isBottom = this.service.config.position.startsWith('bottom-');
-    return `flex flex-col gap-3 max-w-md w-full ${isBottom ? 'flex-col-reverse' : ''}`;
-  });
+  private stackClassFor(position: NotificationPosition): string {
+    return `flex flex-col gap-3 max-w-md w-full ${position.startsWith('bottom-') ? 'flex-col-reverse' : ''}`;
+  }
 
   /** Map a `NotificationPosition` to Tailwind alignment classes. */
   private containerClassFor(position: NotificationPosition): string {

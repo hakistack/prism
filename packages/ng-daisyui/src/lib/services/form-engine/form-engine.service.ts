@@ -25,6 +25,10 @@ interface FormEngineExports {
   };
 }
 
+/**
+ * Lazy gateway to the WASM form-condition engine: `createForm(fields)` returns a handle that evaluates `showWhen` /
+ * `hideWhen` / `requiredWhen` / `disabledWhen`. The module loads on first use.
+ */
 @Injectable({ providedIn: 'root' })
 export class FormEngineService {
   private readonly wasmUrl = inject(HK_TABLE_ENGINE_WASM_URL);

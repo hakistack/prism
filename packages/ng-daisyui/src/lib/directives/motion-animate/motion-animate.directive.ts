@@ -1,5 +1,5 @@
 import { Directive, ElementRef, input, OnInit, OnDestroy, OnChanges, SimpleChanges, inject, PLATFORM_ID } from '@angular/core';
-import { inView, animate, stagger } from 'motion';
+import { inView, animate, scroll, stagger } from 'motion';
 import {
   type AnimationControls,
   type AnimationPreset,
@@ -12,17 +12,51 @@ import { prefersReducedMotion, safeStopAnimation } from '../motion.utils';
 
 type InViewOptions = NonNullable<Parameters<typeof inView>[2]>;
 
+/** motion's transform shorthands → CSS transform functions, with the unit a bare number gets. */
+const TRANSFORMS: Record<string, [fn: string, unit: string]> = {
+  x: ['translateX', 'px'],
+  y: ['translateY', 'px'],
+  z: ['translateZ', 'px'],
+  scale: ['scale', ''],
+  scaleX: ['scaleX', ''],
+  scaleY: ['scaleY', ''],
+  rotate: ['rotate', 'deg'],
+  rotateX: ['rotateX', 'deg'],
+  rotateY: ['rotateY', 'deg'],
+  rotateZ: ['rotateZ', 'deg'],
+  skewX: ['skewX', 'deg'],
+  skewY: ['skewY', 'deg'],
+};
+
+/** The CSS declarations for the last frame of a keyframes object (transform shorthands folded into `transform`). */
+function finalStyle(keyframes: Record<string, unknown>): Record<string, string> {
+  const style: Record<string, string> = {};
+  const transform: string[] = [];
+  for (const [prop, value] of Object.entries(keyframes)) {
+    const last = Array.isArray(value) ? value[value.length - 1] : value;
+    if (typeof last !== 'string' && typeof last !== 'number') continue;
+    const fn = TRANSFORMS[prop];
+    if (fn) transform.push(`${fn[0]}(${typeof last === 'number' ? `${last}${fn[1]}` : last})`);
+    else style[prop.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)] = String(last);
+  }
+  if (transform.length) style['transform'] = transform.join(' ');
+  return style;
+}
+
 /**
  * Animate an element using `motion` (Framer Motion's vanilla port).
  *
  * Pick a preset (`'fadeIn'`, `'zoomIn'`, `'slideInUp'`, etc.) or pass a custom
  * keyframes object. Honors `prefers-reduced-motion`: if the user has it enabled,
- * the final keyframe values are applied instantly with no animation.
+ * the final keyframe values (opacity and transforms, on staggered children too)
+ * are applied instantly with no animation.
  *
  * **Trigger modes** (`hkAnimateOptions.trigger`):
  * - `'immediate'` (default) — plays on init.
  * - `'scroll'` — plays when the element scrolls into view (uses `inView`).
  *   Pair with `once: true` to fire only the first time, plus `margin` / `amount` for thresholds.
+ *   With `offset` (and optionally `axis`) the animation is instead linked to scroll progress:
+ *   it scrubs between the two offsets as the element crosses the viewport.
  * - `'click'` — plays on each click of the host element.
  *
  * Imperative methods are exposed: `play()`, `stop()`, `reset()` — grab the directive
@@ -91,7 +125,8 @@ export class MotionAnimateDirective implements OnInit, OnDestroy, OnChanges {
 
     switch (trigger) {
       case 'scroll':
-        this.setupScrollAnimation();
+        if (this.hkAnimateOptions().offset || this.hkAnimateOptions().axis) this.setupScrollLinkedAnimation();
+        else this.setupScrollAnimation();
         break;
       case 'click':
         this.setupClickAnimation();
@@ -126,6 +161,39 @@ export class MotionAnimateDirective implements OnInit, OnDestroy, OnChanges {
     }
   }
 
+  /** `offset` / `axis` given: progress through the element's scroll range drives the animation. */
+  private setupScrollLinkedAnimation(): void {
+    if (prefersReducedMotion(this.platformId)) {
+      this.applyFinalState();
+      return;
+    }
+    const { offset, axis } = this.hkAnimateOptions();
+    try {
+      const targets = this.animationTargets();
+      if (!targets) return;
+      this.animationControls = animate(
+        targets as Element[],
+        this.getKeyframes() as Record<string, string | number | (string | number)[]>,
+        {
+          ...this.getAnimationOptions(),
+          ease: 'linear',
+          ...this.staggerDelay(),
+        } as never,
+      ) as AnimationControls;
+      const stop = scroll(
+        this.animationControls as never,
+        {
+          target: this.element,
+          ...(offset ? { offset } : {}),
+          ...(axis ? { axis } : {}),
+        } as Parameters<typeof scroll>[1],
+      );
+      if (typeof stop === 'function') this.cleanupFunctions.push(stop);
+    } catch {
+      this.animationControls = null;
+    }
+  }
+
   private setupClickAnimation(): void {
     this.clickHandler = () => this.playAnimation();
     this.element.addEventListener('click', this.clickHandler);
@@ -135,42 +203,53 @@ export class MotionAnimateDirective implements OnInit, OnDestroy, OnChanges {
 
   private playAnimation(): void {
     if (prefersReducedMotion(this.platformId)) {
-      const keyframes = this.getKeyframes();
-      for (const [prop, value] of Object.entries(keyframes)) {
-        const finalValue = Array.isArray(value) ? value[value.length - 1] : value;
-        if (prop === 'opacity') {
-          this.element.style.opacity = String(finalValue);
-        }
-      }
+      this.applyFinalState();
       return;
     }
 
     safeStopAnimation(this.animationControls);
 
-    const opts = this.hkAnimateOptions();
-    const staggerConfig = opts.stagger;
-
     try {
-      if (staggerConfig) {
-        const selector = opts.staggerSelector || ':scope > *';
-        const children = Array.from(this.element.querySelectorAll(selector));
-        if (children.length === 0) return;
-
-        const { duration: staggerDuration, ...staggerOpts } =
-          typeof staggerConfig === 'number' ? { duration: staggerConfig } : staggerConfig;
-        const staggerDelay = stagger(staggerDuration, staggerOpts);
-
-        this.animationControls = animate(
-          children as Element[],
-          this.getKeyframes() as Record<string, string | number | (string | number)[]>,
-          { ...this.getAnimationOptions(), delay: staggerDelay } as never,
-        ) as AnimationControls;
-      } else {
-        this.animationControls = animate(this.element, this.getKeyframes(), this.getAnimationOptions()) as AnimationControls;
-      }
+      const targets = this.animationTargets();
+      if (!targets) return;
+      this.animationControls = animate(
+        targets as Element[],
+        this.getKeyframes() as Record<string, string | number | (string | number)[]>,
+        {
+          ...this.getAnimationOptions(),
+          ...this.staggerDelay(),
+        } as never,
+      ) as AnimationControls;
     } catch {
       this.animationControls = null;
     }
+  }
+
+  /** Reduced motion: jump every animated property (opacity, x / y, scale, rotate…) to its last keyframe. */
+  private applyFinalState(): void {
+    safeStopAnimation(this.animationControls);
+    this.animationControls = null;
+    const targets = this.animationTargets();
+    if (!targets) return;
+    const style = finalStyle(this.getKeyframes());
+    for (const el of targets) {
+      for (const [prop, value] of Object.entries(style)) (el as HTMLElement).style.setProperty(prop, value);
+    }
+  }
+
+  /** The host, or its staggered children; `null` when a stagger selector matches nothing. */
+  private animationTargets(): Element[] | null {
+    const opts = this.hkAnimateOptions();
+    if (!opts.stagger) return [this.element];
+    const children = Array.from(this.element.querySelectorAll(opts.staggerSelector || ':scope > *'));
+    return children.length ? children : null;
+  }
+
+  private staggerDelay(): { delay?: ReturnType<typeof stagger> } {
+    const config = this.hkAnimateOptions().stagger;
+    if (!config) return {};
+    const { duration, ...staggerOpts } = typeof config === 'number' ? { duration: config } : config;
+    return { delay: stagger(duration, staggerOpts) };
   }
 
   private getKeyframes(): Record<string, unknown> {

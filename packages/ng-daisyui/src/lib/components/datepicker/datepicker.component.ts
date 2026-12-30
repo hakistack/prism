@@ -30,6 +30,10 @@ import {
 } from './datepicker.types';
 import { DatepickerUtilsService } from './datepicker-utils.service';
 
+/**
+ * Date or date-range picker (`hk-datepicker`): an input with a calendar popup, keyboard navigation and min/max
+ * limits; works as a form control.
+ */
 @Component({
   selector: 'hk-datepicker',
   imports: [CommonModule, OverlayModule, LucideCalendar, LucideChevronLeft, LucideChevronRight, LucideX],

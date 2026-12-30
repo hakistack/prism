@@ -1,5 +1,9 @@
 import { Injectable } from '@angular/core';
 
+/**
+ * Date arithmetic used by `hk-datepicker` (same day, ranges, start / end of day and month, adding months…), in the
+ * local time zone.
+ */
 @Injectable({ providedIn: 'root' })
 export class DatepickerUtilsService {
   isSameDay(date1: Date, date2: Date): boolean {

@@ -9,14 +9,14 @@
     [attr.aria-controls]="multiple() && chipDisplay() && hasSelection() ? listboxId : null"
     [attr.aria-activedescendant]="multiple() && chipDisplay() && hasSelection() ? highlightedOptionId() : null"
     [attr.tabindex]="multiple() && chipDisplay() && hasSelection() ? 0 : null"
-    [attr.aria-label]="multiple() && chipDisplay() && hasSelection() ? placeholder() : null"
+    [attr.aria-label]="multiple() && chipDisplay() && hasSelection() ? labels().placeholder : null"
     (click)="toggleDropdown()"
     (keydown.enter)="$event.preventDefault(); toggleDropdown()"
     (keydown.space)="$event.preventDefault(); toggleDropdown()"
   >
     <!-- Chips Display (Multi-select with chipDisplay enabled) -->
     @if (multiple() && chipDisplay() && hasSelection()) {
-      <div class="flex flex-1 flex-wrap items-center gap-1 py-0.5" role="group" aria-label="Selected options">
+      <div class="flex flex-1 flex-wrap items-center gap-1 py-0.5" role="group" [attr.aria-label]="labels().selectedOptionsAriaLabel">
         @for (chip of visibleChips(); track chip.value) {
           <span class="badge badge-primary badge-sm gap-1">
             <span class="max-w-24 truncate">{{ chip.label }}</span>
@@ -25,7 +25,7 @@
               class="hover:text-primary-content/70 transition-colors cursor-pointer"
               (click)="$event.stopPropagation(); removeChip(chip, $event)"
               [disabled]="isDisabled()"
-              aria-label="Remove {{ chip.label }}"
+              [attr.aria-label]="labels().removeOptionAriaLabel(chip.label)"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -41,7 +41,9 @@
           </span>
         }
         @if (hiddenChipsCount() > 0) {
-          <span class="badge badge-neutral badge-sm" aria-label="{{ hiddenChipsCount() }} more selected">+{{ hiddenChipsCount() }}</span>
+          <span class="badge badge-neutral badge-sm" [attr.aria-label]="labels().moreSelectedAriaLabel(hiddenChipsCount())"
+            >+{{ hiddenChipsCount() }}</span
+          >
         }
       </div>
     } @else {
@@ -50,7 +52,7 @@
         [id]="id()"
         type="text"
         class="grow cursor-pointer bg-transparent"
-        [placeholder]="placeholder()"
+        [placeholder]="labels().placeholder"
         [value]="displayValue()"
         [disabled]="isDisabled()"
         readonly
@@ -59,7 +61,7 @@
         [attr.aria-expanded]="dropdownOpen()"
         [attr.aria-controls]="listboxId"
         [attr.aria-activedescendant]="highlightedOptionId()"
-        [attr.aria-label]="id() ? null : placeholder()"
+        [attr.aria-label]="id() ? null : labels().placeholder"
         (keydown.enter)="$event.preventDefault(); toggleDropdown()"
         (keydown.space)="$event.preventDefault(); toggleDropdown()"
       />
@@ -76,7 +78,7 @@
         type="button"
         (click)="clearSelection($event)"
         class="hover:text-error ml-2 transition-colors focus:outline-none pointer-events-auto"
-        aria-label="Clear selection"
+        [attr.aria-label]="labels().clearSelectionAriaLabel"
         [disabled]="isDisabled()"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -119,7 +121,7 @@
     #panel
     class="dropdown-container bg-base-100 border-base-300 rounded-box flex flex-col border shadow"
     role="dialog"
-    aria-label="Options"
+    [attr.aria-label]="labels().optionsAriaLabel"
   >
     <!-- Search Input -->
     @if (enableSearch()) {
@@ -132,12 +134,12 @@
             #searchInput
             type="text"
             class="grow"
-            [placeholder]="searchPlaceholder()"
+            [placeholder]="labels().searchPlaceholder"
             [value]="searchTerm()"
             (input)="onSearchInput($event)"
             (keydown.escape)="onSearchEscape($event)"
             role="combobox"
-            aria-label="Search options"
+            [attr.aria-label]="labels().searchAriaLabel"
             aria-autocomplete="list"
             aria-expanded="true"
             [attr.aria-controls]="listboxId"
@@ -148,7 +150,7 @@
               type="button"
               (click)="clearSearch($event)"
               class="hover:text-error ml-2 cursor-pointer transition-colors focus:outline-none"
-              aria-label="Clear search"
+              [attr.aria-label]="labels().clearSearch"
             >
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -170,10 +172,10 @@
             [indeterminate]="hasSelection() && !isAllSelected()"
             tabindex="-1"
           />
-          {{ isAllSelected() ? clearAllLabel() : selectAllLabel() }}
+          {{ isAllSelected() ? labels().clearAll : labels().selectAll }}
         </button>
         @if (hasSelection()) {
-          <span class="text-base-content/70 text-xs">{{ selectionCount() }} {{ selectedSuffix() }}</span>
+          <span class="text-base-content/70 text-xs">{{ labels().selectedCount(selectionCount()) }}</span>
         }
       </div>
     }
@@ -340,8 +342,8 @@
             d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.467-.881-6.072-2.327M15 17H9v-2.171A3.002 3.002 0 003 12V9a5.002 5.002 0 0110 0v3c0 .538-.112 1.05-.316 1.514L15 17z"
           />
         </svg>
-        <p>{{ noOptionsFoundLabel() }}</p>
-        <button type="button" (click)="clearSearch($event)" class="btn btn-sm btn-ghost mt-2">{{ clearSearchLabel() }}</button>
+        <p>{{ labels().noOptionsFound }}</p>
+        <button type="button" (click)="clearSearch($event)" class="btn btn-sm btn-ghost mt-2">{{ labels().clearSearch }}</button>
       </div>
     }
 
@@ -358,7 +360,7 @@
         >
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
         </svg>
-        <p>{{ noOptionsAvailableLabel() }}</p>
+        <p>{{ labels().noOptionsAvailable }}</p>
       </div>
     }
   </div>

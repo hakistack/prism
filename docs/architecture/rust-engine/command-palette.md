@@ -1,6 +1,6 @@
 # Rust/WASM Engine for `hk-command-palette`
 
-> Goal: replace Fuse.js for the command-palette's per-keystroke fuzzy search. Lives in the `search-engine` crate's `fuzzy` module; same engine is shared with `hk-select` (see `select/RUST_ENGINE.md`). Sibling module `search-engine::pdf` powers `hk-pdf-viewer`.
+> Goal: replace Fuse.js for the command-palette's per-keystroke fuzzy search. Lives in the `search-engine` crate's `fuzzy` module; same engine is shared with `hk-select` (see `select.md`). Sibling module `search-engine::pdf` powers `hk-pdf-viewer`.
 
 ---
 
@@ -144,7 +144,7 @@ Keep the current Fuse.js-based path as `engine/js-fallback.ts`. The service pick
 ## 7. Performance targets
 
 > **Projected, not measured.** Only `<hk-table>` has measured numbers in
-> `/engine-stress` today (~1.5–3× kernel speedup, see `table/RUST_ENGINE.md`).
+> `/engine-stress` today (~1.5–3× kernel speedup, see `table.md`).
 > The fuzzy-engine numbers below are design targets based on `nucleo-matcher`'s
 > benchmarks vs Fuse.js in similar workloads. Verify on your own data before
 > citing — actual speedups depend heavily on item count, average string
@@ -196,11 +196,11 @@ Each phase ships independently; JS fallback remains the reference.
 
 ## 11. Shared with `hk-select`
 
-The same `FuzzySearchService` powers `hk-select`'s search box. Implementation is identical; only the post-filter logic (grouping, virtual-scroll coordination) differs. See `select/RUST_ENGINE.md`.
+The same `FuzzySearchService` powers `hk-select`'s search box. Implementation is identical; only the post-filter logic (grouping, virtual-scroll coordination) differs. See `select.md`.
 
 Sharing the `search-engine::fuzzy` module across the two components (and putting the `pdf` matcher in the same crate) avoids:
 - Multiple parity test suites
 - Drift in ranking behavior between palette and select
 - Duplicated `engine-core` primitive imports
 
-Everything ships as one `@hakistack/engine` bundle (see `RUST_ENGINE_OVERVIEW.md`).
+Everything ships as one `@hakistack/engine` bundle (see `README.md`).

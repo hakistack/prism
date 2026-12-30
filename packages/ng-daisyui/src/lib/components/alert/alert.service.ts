@@ -142,6 +142,11 @@ const FALLBACK_BUTTONS: Readonly<ButtonTexts> = {
   delete: 'Delete',
 } as const;
 
+/**
+ * Modal alerts with a promise API: `show()`, `success()` / `error()` / `info()` / `warning()`, `confirm()`,
+ * `confirmDelete()`, `question()`, `countdown()` and a loading overlay (`showLoading()` / `hideLoading()`). `html` /
+ * `htmlUrl` content is sanitized unless `trustedHtml` is set.
+ */
 @Injectable({ providedIn: 'root' })
 export class AlertService {
   private readonly alertConfig = inject(ALERT_CONFIG, { optional: true });

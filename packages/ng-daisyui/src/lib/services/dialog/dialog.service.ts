@@ -12,6 +12,9 @@ interface ClosableDialog {
   readonly closed: Observable<unknown>;
 }
 
+/**
+ * Opens components in a CDK dialog styled for daisyUI; every dialog it opened is closed when the router navigates.
+ */
 @Injectable({ providedIn: 'root' })
 export class DialogService {
   private readonly dialog = inject(Dialog);

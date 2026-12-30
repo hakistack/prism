@@ -24,6 +24,9 @@ interface PdfSearchExports {
   };
 }
 
+/**
+ * Lazy gateway to the WASM in-document PDF search index; the module loads only when a PDF is searched.
+ */
 @Injectable({ providedIn: 'root' })
 export class PdfSearchService {
   private readonly wasmUrl = inject(HK_TABLE_ENGINE_WASM_URL);

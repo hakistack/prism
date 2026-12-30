@@ -3,6 +3,9 @@ import { CdkStep, CdkStepper, CdkStepperModule, StepState } from '@angular/cdk/s
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { HK_THEME } from '../../theme/theme.config';
 
+/**
+ * Step-by-step wizard (`hk-stepper`) built on the CDK stepper, with daisyUI step styling.
+ */
 @Component({
   selector: 'hk-stepper',
   imports: [CommonModule, CdkStepperModule],

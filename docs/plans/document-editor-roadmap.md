@@ -150,7 +150,7 @@ Writer `.xlsx` vía WASM (`rust_xlsxwriter`). **Sin fórmulas calculadas todaví
 
 ### Fase 3 — PDF anotación / formularios  *(alto valor, riesgo medio — es overlay, no toca internals)*
 
-> **Reemplazado (2026-10-12):** el PDF ya no usa pdf.js ni `pdf-lib`. La edición PDF (anotaciones, formularios + diseñador, firmas, páginas, redacción) se planifica en `projects/hakistack/ng-daisyui/src/lib/components/pdf-viewer/REFACTOR_PLAN.md`: PDFium para leer y pintar + `hk-pdf-writer` propio para escribir de forma incremental.
+> **Reemplazado (2026-10-12):** el PDF ya no usa pdf.js ni `pdf-lib`. La edición PDF (anotaciones, formularios + diseñador, firmas, páginas, redacción) se planifica en [`pdf-viewer-refactor.md`](pdf-viewer-refactor.md): PDFium para leer y pintar + `hk-pdf-writer` propio para escribir de forma incremental.
 Capa de anotación (resaltado, dibujo, notas, sellos, firma) + rellenar AcroForms.
 Guardar/aplanar vía `pdf-lib`. Export PDF nativo.
 

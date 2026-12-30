@@ -110,7 +110,12 @@ export interface MotionDirectiveOptions extends MotionAnimationOptions {
   margin?: MarginType;
   amount?: number | 'some' | 'all';
   once?: boolean;
+  /**
+   * With `trigger: 'scroll'`: link the animation to scroll progress instead of playing it on entry. Progress is 0 at
+   * the first offset and 1 at the second, e.g. `['start end', 'end start']` (entering → leaving the viewport).
+   */
   offset?: [string, string] | string[];
+  /** With `trigger: 'scroll'`: scroll axis for a scroll-linked animation (also turns it on). Default `'y'`. */
   axis?: 'x' | 'y';
   /** Animate child elements with staggered delays. Pass a number (seconds) for simple stagger, or MotionStaggerConfig for full control. */
   stagger?: number | MotionStaggerConfig;

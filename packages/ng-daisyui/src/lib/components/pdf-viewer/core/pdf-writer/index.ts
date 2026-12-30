@@ -2,7 +2,7 @@
  * hk-pdf-writer: a lazy PDF reader and incremental writer in TypeScript. It
  * reads the structure (xref tables and streams, object streams, the page
  * tree) and appends edits as incremental updates. Framework-free; PDFium
- * stays the renderer. See REFACTOR_PLAN.md §3.14.
+ * stays the renderer. See docs/plans/pdf-viewer-refactor.md §3.14.
  */
 export * from './objects';
 export { PdfParser } from './parser';

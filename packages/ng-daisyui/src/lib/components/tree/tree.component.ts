@@ -52,6 +52,10 @@ interface FilterState {
 
 const NO_FILTER: FilterState = { visibleKeys: null, visibleIndices: null, matchCount: 0 };
 
+/**
+ * Tree view (`hk-tree`) from `createTree()`: expand / collapse, selection, filtering, drag and drop and keyboard
+ * navigation.
+ */
 @Component({
   selector: 'hk-tree',
   imports: [NgTemplateOutlet, FormsModule, LucideDynamicIcon, LucideSearch, LucideX, LucideChevronDown, LucideChevronRight],

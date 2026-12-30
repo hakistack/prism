@@ -2,7 +2,7 @@
 
 > **Estado:** propuesta · **Fecha:** 2026-10-12 · **Alcance:** paridad funcional completa con Syncfusion PDF Viewer (ej2 35.1.39), sin dependencias propietarias ni AGPL, con UI 100 % daisyUI.
 >
-> Este documento reemplaza la sección "PDF" de `document-editor.roadmap.md` (que aún asume pdf.js + pdf-lib) y deja obsoletos `PERFORMANCE.md` / `RUST_ENGINE.md` (era pdf.js). `PDFIUM_ENGINE.md` sigue vigente como referencia del motor.
+> Este documento reemplaza la sección "PDF" de [`document-editor-roadmap.md`](document-editor-roadmap.md) (que aún asume pdf.js + pdf-lib) y deja obsoletos `PERFORMANCE.md` / `docs/architecture/rust-engine/pdf-viewer-pdfjs-era.md` (era pdf.js). [`pdfium.md`](../architecture/rust-engine/pdfium.md) sigue vigente como referencia del motor.
 
 ---
 

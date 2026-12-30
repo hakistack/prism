@@ -266,7 +266,7 @@ Expected steady-state per-keystroke marshal: **< 1 KB in, ~`4 × n_visible` byte
 
 ## 8. Repository layout
 
-The `table-engine` crate lives in the workspace-wide `hakistack-engine/` Cargo workspace (see `RUST_ENGINE_OVERVIEW.md` for the full layout). Only the table-relevant pieces are shown here:
+The `table-engine` crate lives in the workspace-wide `hakistack-engine/` Cargo workspace (see `README.md` for the full layout). Only the table-relevant pieces are shown here:
 
 ```
 ui-library-workspace/
@@ -288,7 +288,7 @@ ui-library-workspace/
 │           │   └── schema.rs
 │           └── tests/
 │               └── parity.rs               # cargo test, native, no WASM
-└── projects/hakistack/ng-daisyui/src/lib/
+└── packages/ng-daisyui/src/lib/
     ├── grid-core/                          # shared by hk-table and hk-datagrid
     │   ├── engine/
     │   │   ├── table-engine.service.ts     # wraps @hakistack/engine
@@ -358,7 +358,7 @@ multipliers expected for:
   once and uses a static-dispatch composite comparator; JS pays the
   `localeCompare` overhead per comparison
 - **Fuzzy ranking** — `nucleo-matcher` vs Fuse.js is closer to 5-10× on
-  larger item sets, per `command-palette/RUST_ENGINE.md`
+  larger item sets, per `command-palette.md`
 - **Tree flatten + filter** — recursive JS clones at every level vs
   iterative arena walk
 - **Group + per-group aggregate combined** — engine streams aggregates

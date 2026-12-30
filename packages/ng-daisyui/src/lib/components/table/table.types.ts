@@ -208,7 +208,12 @@ export interface TableAction<T> {
   disabled?: (row: T) => boolean;
   icon?: string | LucideIconData;
   tooltip?: string | ((row: T) => string);
+  /**
+   * Extra button classes. A `btn-<color>` (or `btn-ghost` / `btn-link`) here replaces the color the action `type`
+   * brings, a `btn-<size>` its size; anything else is added.
+   */
   buttonClass?: string;
+  /** Same as `buttonClass`, as a list. */
   buttonClasses?: string[];
   buttonStyle?: CSSProperties;
   /** Per-action column placement. Falls back to FieldConfig.actionsPosition (default: 'end'). */
@@ -235,7 +240,9 @@ export interface TableBulkAction<T> {
   disabled?: (rows: T[]) => boolean;
   icon?: string | LucideIconData;
   tooltip?: string | ((rows: T[]) => string);
+  /** Extra button classes; a `btn-<color>` / `btn-<size>` replaces the type's default one (see `TableAction.buttonClass`). */
   buttonClass?: string;
+  /** Same as `buttonClass`, as a list. */
   buttonClasses?: string[];
   buttonStyle?: CSSProperties;
   /** Dropdown options - if provided, renders as dropdown instead of button */

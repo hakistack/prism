@@ -16,6 +16,9 @@ const DEFAULT_LABELS: Required<ColumnVisibilityLabels> = {
 
 let popoverInstanceId = 0;
 
+/**
+ * Popover of checkboxes that shows or hides `hk-table` columns; used by the table toolbar.
+ */
 @Component({
   selector: 'hk-table-column-visibility',
   imports: [LucideColumns3, LucideLock, LucideEye, LucideEyeOff, LucideRotateCcw],

@@ -1,5 +1,44 @@
 # Changelog
 
+## Unreleased (next: 0.5.0)
+
+### ⚠ Breaking changes
+
+- **`TableComponent` members deprecated in 0.4.0 are removed:** `pageSizeOptionsSignal`, `nextCursorSignal`, `prevCursorSignal`, `openFilterPos`, `openFilterField`, `actionsColIndexSignal`, `treeIndentSizeSignal`, `showIndentGuidesSignal`, `globalSearchModeSignal`, `columnWidthsSignal`, `stickyStartColumnsSignal`, `stickyEndColumnsSignal`, `hasAggregateFooterSignal`, `trackByPage`, `trackByPageSize`, `getCellDisplay()`. The component never read them; the
+  table's configuration (`createTable()` / `TableConfig`) is the supported way to set what they mirrored.
+
+### Added
+
+- `provideHkSelectLabels()` (and `SelectLabels`, `DEFAULT_SELECT_LABELS`): every `hk-select` text — placeholder,
+  search, select / clear all, selection count, empty states and the accessible names of the chips, clear button,
+  panel and search field — can be set app-wide, and follows language switches with a signal source. The existing
+  inputs still win for one select.
+- `hkAnimate` with `trigger: 'scroll'` and `offset` (or `axis`) links the animation to scroll progress; those two
+  options used to be ignored.
+- Notifications honour their own `position`: `<hk-notification-host>` renders one stack per position in use, in one
+  live region (the per-item option was accepted but ignored).
+
+### Changed
+
+- Table actions: a `btn-<color>` / `btn-ghost` / `btn-link` in `buttonClass` / `buttonClasses` replaces the color
+  the action `type` brings, and a `btn-<size>` its size, instead of both classes competing; other classes are still
+  added.
+- Dynamic-form grid: `colSpan` (a number or a responsive object) counts the configured `gridColumns` and is converted
+  to the columns the collapsed grid has at each breakpoint — the exact share where it fits, otherwise the previous
+  breakpoint's (the full row on a phone). Spans used to keep their absolute count and spill into implicit columns
+  (`colSpan: 6` on a 3-column tablet grid added 3 more). `gridColumns: 12` now collapses 1 → 6 (`md`) → 12 (`lg`)
+  instead of 1 → 3 → 4 → 6 → 12, so halves and thirds of a row stay exact.
+- Dynamic-form horizontal layout stacks each label above its field below the `sm` breakpoint (`labelWidth` applies
+  from `sm`).
+- `hkAnimate` under `prefers-reduced-motion` jumps to the final frame of every animated property — transforms
+  included, and on staggered children — instead of setting only `opacity` on the host.
+
+### Fixed
+
+- `styles-v4.css` (daisyUI 4) styles `input-xl`, `input-neutral` and `menu-xl`, which only exist in daisyUI 5.
+- Timepicker, editor code blocks and the PDF designer labels use `--font-mono` / `--font-sans` from the theme
+  instead of hard-coded font stacks.
+
 ## 0.4.0 — 2026-11-29
 
 Releases 0.2.0–0.3.0 were tagged without changelog entries; their changes are summarised in
@@ -35,7 +74,7 @@ Releases 0.2.0–0.3.0 were tagged without changelog entries; their changes are 
 - **`hk-tree`:** `role="tree"` (and `ariaLabel` / `ariaLabelledBy`) moved from the host element to the node
   container, so the filter input is no longer inside the tree.
 
-See [docs/maintenance/migration-guide.md](../../../docs/maintenance/migration-guide.md) for upgrade steps.
+See [docs/maintenance/migration-guide.md](../../docs/maintenance/migration-guide.md) for upgrade steps.
 
 ### Added
 

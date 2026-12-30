@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, contentChild, input, TemplateRef } from '@angular/core';
 import type { LucideIconData } from '@lucide/angular';
 
+/**
+ * One tab of an `hk-tab-group`: its label, optional icon and content.
+ */
 @Component({
   selector: 'hk-tab-panel',
   imports: [],

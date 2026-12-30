@@ -26,6 +26,9 @@ import {
   PhoneConfig,
 } from './input.types';
 
+/**
+ * Text input (`hk-input`) with daisyUI sizes and colors and prefix / suffix text or icons; works as a form control.
+ */
 @Component({
   selector: 'hk-input',
   imports: [LucideDynamicIcon, LucideEye, LucideEyeOff],
