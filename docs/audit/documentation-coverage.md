@@ -7,13 +7,13 @@
 
 | Metric | Value |
 |---|---|
-| Public symbols (public-api.ts) | 617 |
-| Symbols owned by a docs page | 617 (100%) |
-| Docs pages | 63 |
-| Pages with written content | 60 |
+| Public symbols (public-api.ts) | 953 (@hakistack/ng-daisyui 625, @hakistack/i18n 57, @hakistack/formspec 227, @hakistack/formspec-angular 44) |
+| Symbols owned by a docs page | 953 (100%) |
+| Docs pages | 83 |
+| Pages with written content | 77 |
 | Interactive playgrounds | 22 |
 | Errors | 0 |
-| Warnings (missing JSDoc) | 27 |
+| Warnings (missing JSDoc) | 48 |
 
 ## Components
 
@@ -21,10 +21,10 @@
 |---|---|---|---|---|---|---|---|---|
 | Icons | ✅ | ✅ | ✅ (3) | — | ✅ | — | stable | Partial |
 | Motion | ✅ | ✅ | ✅ (3) | ✅ (24) | ✅ | — | stable | Complete |
-| Dynamic Form | ✅ | ✅ | ✅ (5) | ✅ (74) | ✅ | ✅ | stable | Complete |
+| Dynamic Form | ✅ | ✅ | ✅ (5) | ✅ (76) | ✅ | ✅ | stable | Complete |
 | Form Wizard & Stepper | ✅ | ✅ | ✅ (2) | ✅ (1) | ✅ | — | stable | Complete |
 | Input | ✅ | ✅ | ✅ (5) | ✅ (14) | ✅ | ✅ | stable | Complete |
-| Select | ✅ | ✅ | ✅ (5) | ✅ (6) | ✅ | ✅ | stable | Complete |
+| Select | ✅ | ✅ | ✅ (5) | ✅ (10) | ✅ | ✅ | stable | Complete |
 | Datepicker | ✅ | ✅ | ✅ (4) | ✅ (14) | ✅ | ✅ | stable | Complete |
 | Timepicker | ✅ | ✅ | ✅ (4) | ✅ (5) | ✅ | ✅ | stable | Complete |
 | Rich Text Editor | ✅ | ✅ | ✅ (5) | ✅ (20) | ✅ | ✅ | stable | Complete |
@@ -33,7 +33,7 @@
 | Tree Table | ✅ | ✅ | ✅ (6) | ✅ (2) | ✅ | ✅ | stable | Complete |
 | Tree | ✅ | ✅ | ✅ (6) | ✅ (38) | ✅ | ✅ | stable | Complete |
 | Virtual Scroller | ✅ | ✅ | ✅ (4) | ✅ (7) | ✅ | ✅ | stable | Complete |
-| Menu | ✅ | ✅ | ✅ (6) | ✅ (17) | ✅ | ✅ | stable | Complete |
+| Menu | ✅ | ✅ | ✅ (6) | ✅ (18) | ✅ | ✅ | stable | Complete |
 | Navbar & App Shell | ✅ | ✅ | ✅ (3) | ✅ (9) | ✅ | ✅ | stable | Complete |
 | Breadcrumbs | ✅ | ✅ | ✅ (4) | ✅ (6) | ✅ | ✅ | stable | Complete |
 | Tabs | ✅ | ✅ | ✅ (3) | ✅ (2) | ✅ | ✅ | stable | Complete |
@@ -44,12 +44,13 @@
 | Dialog | ✅ | ✅ | ✅ (3) | ✅ (2) | ✅ | ✅ | stable | Complete |
 | PDF Viewer | ✅ | ✅ | ✅ (6) | ✅ (73) | ✅ | ✅ | beta | Complete |
 | Document Viewer | ✅ | ✅ | ✅ (6) | ✅ (35) | ✅ | ✅ | beta | Complete |
-| Document Editor | ✅ | ✅ | ✅ (3) | ✅ (29) | ✅ | — | experimental | Complete |
+| Document Editor | ✅ | ✅ | ✅ (3) | ✅ (30) | ✅ | — | experimental | Complete |
 
 ## Guides, foundations, systems and architecture
 
 | Page | Route | Written | Sections |
 |---|---|---|---|
+| Hakistack overview | `/overview` | ✅ | 4 |
 | Introduction | `/getting-started` | ✅ | 6 |
 | Installation | `/installation` | ✅ | 10 |
 | Key patterns | `/key-patterns` | ✅ | 6 |
@@ -85,40 +86,77 @@
 | Data pipeline (grid-core) | `/architecture/data-pipeline` | ✅ | 4 |
 | Document rendering | `/architecture/documents` | ✅ | 5 |
 | Rust/WASM architecture | `/architecture/wasm` | ✅ | 5 |
+| Getting started | `/i18n` | ✅ | 4 |
+| Writing translations | `/i18n/authoring` | ✅ | 5 |
+| Runtime, loading & SSR | `/i18n/runtime` | ✅ | 5 |
+| CLI & codegen | `/i18n/cli` | ✅ | 4 |
+| Overview & installation | `/formspec` | ✅ | 6 |
+| Headless sessions | `/formspec/headless` | ✅ | 8 |
+| Contracts | `/formspec/contracts` | ✅ | 4 |
+| Computed values & rules | `/formspec/expressions` | ✅ | 5 |
+| Angular adapter | `/formspec/angular` | ✅ | 7 |
+| ng-daisyui look | `/formspec/daisyui` | ✅ | 3 |
+| Builder core | `/formspec/builder` | ✅ | 4 |
+| Versioning, migrations & OpenAPI | `/formspec/versioning` | ✅ | 5 |
+| Engine modes & performance | `/formspec/performance` | ✅ | 4 |
+| Security | `/formspec/security` | ✅ | 3 |
+| Plugins | `/formspec/plugins` | ✅ | 5 |
+| Coming from hk-dynamic-form | `/formspec/migration` | ✅ | 3 |
 | Contributing | `/contributing` | ✅ | 6 |
 
 ## Open issues
 
 - No errors.
 
-<details><summary>27 warnings (public API without JSDoc)</summary>
+<details><summary>48 warnings (public API without JSDoc)</summary>
 
-- jsdoc: service "AlertService" has no description (projects/hakistack/ng-daisyui/src/lib/components/alert/alert.service.ts:142)
-- jsdoc: directive "AutoFocusDirective" has no description (projects/hakistack/ng-daisyui/src/lib/directives/auto-focus/auto-focus.directive.ts:3)
-- jsdoc: component "DatepickerComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/datepicker/datepicker.component.ts:33)
-- jsdoc: service "DatepickerUtilsService" has no description (projects/hakistack/ng-daisyui/src/lib/components/datepicker/datepicker-utils.service.ts:3)
-- jsdoc: service "DialogService" has no description (projects/hakistack/ng-daisyui/src/lib/services/dialog/dialog.service.ts:15)
-- jsdoc: component "DynamicFormComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/dynamic-form/dynamic-form.component.ts:46)
-- jsdoc: service "FormEngineService" has no description (projects/hakistack/ng-daisyui/src/lib/services/form-engine/form-engine.service.ts:28)
-- jsdoc: service "FuzzyEngineService" has no description (projects/hakistack/ng-daisyui/src/lib/services/fuzzy-engine/fuzzy-engine.service.ts:22)
-- jsdoc: component "InputComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/input/input.component.ts:17)
-- jsdoc: component "MenuComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/menu/menu.component.ts:46)
-- jsdoc: function "parseCertificate" has no description (projects/hakistack/ng-daisyui/src/lib/components/pdf-viewer/core/signatures/x509.ts:64)
-- jsdoc: service "PdfSearchService" has no description (projects/hakistack/ng-daisyui/src/lib/services/pdf-search/pdf-search.service.ts:27)
-- jsdoc: provider "provideHkTheme" has no description (projects/hakistack/ng-daisyui/src/lib/theme/theme.config.ts:48)
-- jsdoc: component "SelectComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/select/select.component.ts:63)
-- jsdoc: component "StepperComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/stepper/stepper.component.ts:6)
-- jsdoc: component "TabGroupComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/tab/tab-group/tab-group.component.ts:16)
-- jsdoc: component "TableColumnVisibilityComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/table/table-column-visibility.component.ts:19)
-- jsdoc: component "TableComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/table/table.component.ts:193)
-- jsdoc: service "TableEngineService" has no description (projects/hakistack/ng-daisyui/src/lib/grid-core/engine/table-engine.service.ts:29)
-- jsdoc: component "TableFilterComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/table/table-filter.component.ts:124)
-- jsdoc: component "TableGlobalSearchComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/table/table-global-search.component.ts:5)
-- jsdoc: component "TablePaginationComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/table/table-pagination.component.ts:62)
-- jsdoc: component "TabPanelComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/tab/tab-panel/tab-panel.component.ts:4)
-- jsdoc: component "TimepickerComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/timepicker/timepicker.component.ts:21)
-- jsdoc: component "ToastComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/toast/toast.component.ts:19)
-- jsdoc: component "TreeComponent" has no description (projects/hakistack/ng-daisyui/src/lib/components/tree/tree.component.ts:55)
-- jsdoc: service "TreeEngineService" has no description (projects/hakistack/ng-daisyui/src/lib/components/tree/engine/tree-engine.service.ts:23)
+- jsdoc: service "AlertService" has no description (packages/ng-daisyui/src/lib/components/alert/alert.service.ts:145)
+- jsdoc: directive "AutoFocusDirective" has no description (packages/ng-daisyui/src/lib/directives/auto-focus/auto-focus.directive.ts:3)
+- jsdoc: component "DatepickerComponent" has no description (packages/ng-daisyui/src/lib/components/datepicker/datepicker.component.ts:33)
+- jsdoc: service "DatepickerUtilsService" has no description (packages/ng-daisyui/src/lib/components/datepicker/datepicker-utils.service.ts:3)
+- jsdoc: service "DialogService" has no description (packages/ng-daisyui/src/lib/services/dialog/dialog.service.ts:15)
+- jsdoc: component "DynamicFormComponent" has no description (packages/ng-daisyui/src/lib/components/dynamic-form/dynamic-form.component.ts:47)
+- jsdoc: service "FormEngineService" has no description (packages/ng-daisyui/src/lib/services/form-engine/form-engine.service.ts:28)
+- jsdoc: service "FuzzyEngineService" has no description (packages/ng-daisyui/src/lib/services/fuzzy-engine/fuzzy-engine.service.ts:22)
+- jsdoc: component "InputComponent" has no description (packages/ng-daisyui/src/lib/components/input/input.component.ts:29)
+- jsdoc: component "MenuComponent" has no description (packages/ng-daisyui/src/lib/components/menu/menu.component.ts:56)
+- jsdoc: function "parseCertificate" has no description (packages/ng-daisyui/src/lib/components/pdf-viewer/core/signatures/x509.ts:64)
+- jsdoc: service "PdfSearchService" has no description (packages/ng-daisyui/src/lib/services/pdf-search/pdf-search.service.ts:27)
+- jsdoc: provider "provideHkTheme" has no description (packages/ng-daisyui/src/lib/theme/theme.config.ts:48)
+- jsdoc: component "SelectComponent" has no description (packages/ng-daisyui/src/lib/components/select/select.component.ts:61)
+- jsdoc: component "StepperComponent" has no description (packages/ng-daisyui/src/lib/components/stepper/stepper.component.ts:6)
+- jsdoc: component "TabGroupComponent" has no description (packages/ng-daisyui/src/lib/components/tab/tab-group/tab-group.component.ts:26)
+- jsdoc: component "TableColumnVisibilityComponent" has no description (packages/ng-daisyui/src/lib/components/table/table-column-visibility.component.ts:19)
+- jsdoc: component "TableComponent" has no description (packages/ng-daisyui/src/lib/components/table/table.component.ts:197)
+- jsdoc: service "TableEngineService" has no description (packages/ng-daisyui/src/lib/grid-core/engine/table-engine.service.ts:29)
+- jsdoc: component "TableFilterComponent" has no description (packages/ng-daisyui/src/lib/components/table/table-filter.component.ts:124)
+- jsdoc: component "TableGlobalSearchComponent" has no description (packages/ng-daisyui/src/lib/components/table/table-global-search.component.ts:5)
+- jsdoc: component "TablePaginationComponent" has no description (packages/ng-daisyui/src/lib/components/table/table-pagination.component.ts:62)
+- jsdoc: component "TabPanelComponent" has no description (packages/ng-daisyui/src/lib/components/tab/tab-panel/tab-panel.component.ts:4)
+- jsdoc: component "TimepickerComponent" has no description (packages/ng-daisyui/src/lib/components/timepicker/timepicker.component.ts:21)
+- jsdoc: component "ToastComponent" has no description (packages/ng-daisyui/src/lib/components/toast/toast.component.ts:19)
+- jsdoc: component "TreeComponent" has no description (packages/ng-daisyui/src/lib/components/tree/tree.component.ts:55)
+- jsdoc: service "TreeEngineService" has no description (packages/ng-daisyui/src/lib/components/tree/engine/tree-engine.service.ts:23)
+- jsdoc: function "compareValues" has no description (packages/formspec/src/expr/evaluate.ts:52)
+- jsdoc: function "createWalk" has no description (packages/formspec/src/walk/walk.ts:282)
+- jsdoc: function "diag" has no description (packages/formspec/src/diagnostics.ts:54)
+- jsdoc: function "emptySchema" has no description (packages/formspec/src/builder/document.ts:28)
+- jsdoc: function "evaluate" has no description (packages/formspec/src/expr/evaluate.ts:147)
+- jsdoc: function "findUiElement" has no description (packages/formspec/src/builder/ui-tree.ts:82)
+- jsdoc: function "formatPointer" has no description (packages/formspec/src/pointer.ts:39)
+- jsdoc: function "hasErrors" has no description (packages/formspec/src/diagnostics.ts:58)
+- jsdoc: function "humanize" has no description (packages/formspec/src/plan/ui.ts:44)
+- jsdoc: function "isSemver" has no description (packages/formspec/src/versioning/semver.ts:32)
+- jsdoc: function "paletteItem" has no description (packages/formspec/src/builder/palette.ts:134)
+- jsdoc: function "parsePointer" has no description (packages/formspec/src/pointer.ts:14)
+- jsdoc: function "parseSemver" has no description (packages/formspec/src/versioning/semver.ts:17)
+- jsdoc: function "resolveLimits" has no description (packages/formspec/src/limits.ts:38)
+- jsdoc: function "uiEntries" has no description (packages/formspec/src/builder/ui-tree.ts:74)
+- jsdoc: function "formatLabel" has no description (packages/formspec-angular/src/lib/config.ts:192)
+- jsdoc: function "inputType" has no description (packages/formspec-angular/src/lib/widgets/codec.ts:23)
+- jsdoc: function "kindOf" has no description (packages/formspec-angular/builder/src/expression-editor.component.ts:65)
+- jsdoc: function "mergeFeatures" has no description (packages/formspec-angular/src/lib/config.ts:164)
+- jsdoc: function "optionValue" has no description (packages/formspec-angular/src/lib/widgets/codec.ts:75)
+- jsdoc: function "showIssues" has no description (packages/formspec-angular/src/lib/widgets/codec.ts:80)
 
 </details>

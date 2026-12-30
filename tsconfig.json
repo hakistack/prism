@@ -6,31 +6,31 @@
     "baseUrl": ".",
     "paths": {
       "@hakistack/i18n": [
-        "./projects/hakistack/i18n/src/public-api.ts"
+        "./packages/i18n/src/public-api.ts"
       ],
       "@hakistack/i18n/engine": [
-        "./projects/hakistack/i18n/engine/public-api.ts"
+        "./packages/i18n/engine/public-api.ts"
       ],
       "@hakistack/formspec": [
-        "./projects/hakistack/formspec/src/index.ts"
+        "./packages/formspec/src/index.ts"
       ],
       "@hakistack/formspec-angular": [
-        "./projects/hakistack/formspec-angular/src/public-api.ts"
+        "./packages/formspec-angular/src/public-api.ts"
       ],
       "@hakistack/formspec-angular/forms": [
-        "./projects/hakistack/formspec-angular/forms/src/public-api.ts"
+        "./packages/formspec-angular/forms/src/public-api.ts"
       ],
       "@hakistack/formspec-angular/daisyui": [
-        "./projects/hakistack/formspec-angular/daisyui/src/public-api.ts"
+        "./packages/formspec-angular/daisyui/src/public-api.ts"
       ],
       "@hakistack/formspec-angular/builder": [
-        "./projects/hakistack/formspec-angular/builder/src/public-api.ts"
+        "./packages/formspec-angular/builder/src/public-api.ts"
       ],
       "@hakistack/ng-daisyui": [
-        "./projects/hakistack/ng-daisyui/src/public-api.ts"
+        "./packages/ng-daisyui/src/public-api.ts"
       ],
       "@shared-demos/*": [
-        "./projects/shared-demos/*"
+        "./apps/shared-demos/*"
       ]
     },
     "strict": true,
@@ -54,19 +54,19 @@
   "files": [],
   "references": [
     {
-      "path": "./projects/hakistack/i18n/tsconfig.lib.json"
+      "path": "./packages/i18n/tsconfig.lib.json"
     },
     {
-      "path": "./projects/hakistack/ng-daisyui/tsconfig.lib.json"
+      "path": "./packages/ng-daisyui/tsconfig.lib.json"
     },
     {
-      "path": "./projects/hakistack/ng-daisyui/tsconfig.spec.json"
+      "path": "./packages/ng-daisyui/tsconfig.spec.json"
     },
     {
-      "path": "./projects/demo/tsconfig.app.json"
+      "path": "./apps/demo/tsconfig.app.json"
     },
     {
-      "path": "./projects/demo-v4/tsconfig.app.json"
+      "path": "./apps/demo-v4/tsconfig.app.json"
     }
   ]
 }

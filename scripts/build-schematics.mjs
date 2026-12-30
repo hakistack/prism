@@ -4,7 +4,7 @@
  * the published package.
  *
  * Steps:
- *   1. Run `tsc` on projects/hakistack/ng-daisyui/schematics/tsconfig.json.
+ *   1. Run `tsc` on packages/ng-daisyui/schematics/tsconfig.json.
  *      Output lands in dist/hakistack/ng-daisyui/schematics/.
  *   2. Copy collection.json + every schema.json across — tsc doesn't copy JSON.
  *   3. Patch dist/package.json to declare `schematics` + `ng-add` entries.
@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, '..');
-const schematicsSrc = join(repoRoot, 'projects/hakistack/ng-daisyui/schematics');
+const schematicsSrc = join(repoRoot, 'packages/ng-daisyui/schematics');
 const distRoot = join(repoRoot, 'dist/hakistack/ng-daisyui');
 const schematicsDist = join(distRoot, 'schematics');
 const EXCLUDED_JSON = new Set(['tsconfig.json']);

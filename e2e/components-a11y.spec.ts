@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-import { DOC_PAGES } from '../projects/shared-demos/platform/catalog/pages';
+import { DOC_PAGES } from '../apps/shared-demos/platform/catalog/pages';
 
 /**
  * axe (WCAG 2.2 AA) over the live library components: every example of every docs page, auditing only the

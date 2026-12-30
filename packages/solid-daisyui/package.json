@@ -1,0 +1,61 @@
+{
+  "name": "@hakistack/solid-daisyui",
+  "version": "0.1.0",
+  "description": "SolidJS 2 UI components on daisyUI 5 / Tailwind CSS 4: data table, schema-less forms, select, date and time pickers, tabs, stepper, dialogs, alerts and toasts.",
+  "author": "Hakistack",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hakistack/ng-daisyui.git",
+    "directory": "packages/solid-daisyui"
+  },
+  "homepage": "https://github.com/hakistack/ng-daisyui/tree/main/packages/solid-daisyui#readme",
+  "bugs": {
+    "url": "https://github.com/hakistack/ng-daisyui/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": ["solid", "solidjs", "components", "daisyui", "tailwind", "ui-library", "forms", "table"],
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    ".": {
+      "types": "./source/index.d.ts",
+      "solid": "./source/index.js",
+      "import": "./index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./package.json": "./package.json"
+  },
+  "types": "./source/index.d.ts",
+  "scripts": {
+    "dev": "vitest",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
+    "daisyui": "^5.0.0",
+    "solid-js": "^2.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "dependencies": {
+    "@lucide/solid": "^1.95.0",
+    "fuse.js": "^7.5.0",
+    "libphonenumber-js": "^1.12.42"
+  },
+  "devDependencies": {
+    "@solidjs/diagnostics": "^2.0.0",
+    "@solidjs/testing-library": "^1.0.0-rc.2",
+    "@solidjs/vite-plugin": "^3.0.0",
+    "@solidjs/web": "^2.0.0",
+    "@testing-library/jest-dom": "^7.0.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.0",
+    "solid-js": "^2.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.5",
+    "vitest": "^5.0.0"
+  }
+}

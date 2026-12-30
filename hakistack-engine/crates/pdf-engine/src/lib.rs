@@ -4,7 +4,7 @@
 //! **with correct text**, the thing pd​f.js cannot do off-thread. Exposes a
 //! persistent-handle API: `open` parses a document once and returns a handle;
 //! `render`/`page_text`/`page_size` reuse the already-parsed document on every
-//! call (no re-parse), and `close` frees it. See `PDFIUM_ENGINE.md`.
+//! call (no re-parse), and `close` frees it. See `docs/architecture/rust-engine/pdfium.md`.
 //!
 //! At runtime a pre-built `pdfium.wasm` (paulocoutinhox/pdfium-lib — growable
 //! heap) must be loaded on the JS side first; `Pdfium::default()` binds to it.

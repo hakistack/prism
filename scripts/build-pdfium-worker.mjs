@@ -24,7 +24,7 @@
  *     `-sMODULARIZE -sEXPORT_ES6 -sENVIRONMENT=web,worker` PDFium build
  *     (the `-sENVIRONMENT=web,worker` flag strips Node branches so esbuild can
  *     bundle it cleanly). NOTE: vendored under engine/pdfium/, NOT src/lib/wasm/
- *     — `build:engine` rm -rf's the whole wasm/ tree. See PDFIUM_ENGINE.md §9b.
+ *     — `build:engine` rm -rf's the whole wasm/ tree. See docs/architecture/rust-engine/pdfium.md §9b.
  */
 import { build } from 'esbuild';
 import { existsSync, writeFileSync } from 'node:fs';
@@ -33,7 +33,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
-const lib = join(root, 'projects/hakistack/ng-daisyui/src/lib');
+const lib = join(root, 'packages/ng-daisyui/src/lib');
 const engineDir = join(lib, 'components/pdf-viewer/engine');
 const worker = join(engineDir, 'pdfium.worker.ts');
 const inputs = [
@@ -48,7 +48,7 @@ const missing = inputs.filter((p) => !existsSync(p));
 if (missing.length) {
   console.log('⏭  build-pdfium-worker: skipped — missing inputs:');
   for (const m of missing) console.log(`     ${m.replace(root + '/', '')}`);
-  console.log('     (run `npm run build:engine` + vendor a MODULARIZE/ES6 pdfium build — PDFIUM_ENGINE.md §9b)');
+  console.log('     (run `npm run build:engine` + vendor a MODULARIZE/ES6 pdfium build — docs/architecture/rust-engine/pdfium.md §9b)');
   process.exit(0);
 }
 

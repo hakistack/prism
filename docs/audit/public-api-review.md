@@ -2,7 +2,7 @@
 
 ## 1. Single source of truth
 
-`projects/hakistack/ng-daisyui/src/public-api.ts` is the **only** file ng-packagr uses as an entry point
+`packages/ng-daisyui/src/public-api.ts` is the **only** file ng-packagr uses as an entry point
 (`ng-package.json → lib.entryFile`). Everything it does not re-export is internal, whatever its `export` keyword says.
 
 | Item | Finding | Action |

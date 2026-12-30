@@ -3,7 +3,7 @@
  * Bump ONE package's version, commit, tag and build it. Packages are versioned independently:
  * releasing @hakistack/ng-daisyui never touches @hakistack/i18n and vice versa.
  *
- * Usage:  npm run release -- <ui|i18n> <patch|minor|major> [--dry-run]
+ * Usage:  npm run release -- <ui|i18n|formspec|formspec-angular|solid> <patch|minor|major> [--dry-run]
  *
  *   1. refuses to run on a dirty working tree (commit or stash first)
  *   2. bumps `version` in the package's source package.json
@@ -29,7 +29,7 @@ const [id, bump] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const dryRun = process.argv.includes('--dry-run');
 
 if (!id || !['patch', 'minor', 'major'].includes(bump)) {
-  console.error('Usage: npm run release -- <ui|i18n> <patch|minor|major> [--dry-run]');
+  console.error('Usage: npm run release -- <ui|i18n|formspec|formspec-angular|solid> <patch|minor|major> [--dry-run]');
   process.exit(1);
 }
 

@@ -24,7 +24,7 @@ const tagIdx = args.indexOf('--tag');
 const distTag = tagIdx >= 0 ? args[tagIdx + 1] : null;
 
 if (!id) {
-  console.error('Usage: npm run publish:<ui|i18n> [-- --dry-run] [-- --tag <dist-tag>]');
+  console.error('Usage: npm run publish:<ui|i18n|formspec|formspec-angular|solid> [-- --dry-run] [-- --tag <dist-tag>]');
   process.exit(1);
 }
 const pkg = getPackage(id);

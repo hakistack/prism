@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, '..');
-const schematicsSrc = join(repoRoot, 'projects/hakistack/i18n/schematics');
+const schematicsSrc = join(repoRoot, 'packages/i18n/schematics');
 const distRoot = join(repoRoot, 'dist/hakistack/i18n');
 const schematicsDist = join(distRoot, 'schematics');
 const EXCLUDED_JSON = new Set(['tsconfig.json']);

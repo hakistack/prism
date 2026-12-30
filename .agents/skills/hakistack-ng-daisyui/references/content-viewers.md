@@ -62,7 +62,7 @@ await editor.exportAs('pdf');      // Promise<Blob> ('original' | 'pdf')
 editor.undo(); editor.redo(); editor.reset();
 // signals: editor.content() / format() / isDirty() / canUndo() / canRedo()
 ```
-Built-in editors: plain text, markdown, CSV. (Roadmap in `document-editor.roadmap.md`; AGPL deps blocked — see project memory.)
+Built-in editors: plain text, markdown, CSV. (Roadmap in `docs/plans/document-editor-roadmap.md`; AGPL deps blocked — see project memory.)
 
 ## PDF Viewer — `createPdfViewer(config?)`
 

@@ -13,7 +13,7 @@
  * puede vivir en el node_modules del root — ahí está Tailwind 4 + daisyUI 5 para
  * el build v5, y no se pueden instalar dos majors del mismo paquete a la vez.
  * Por eso este script vive en `scripts/` (junto al resto) pero resuelve esas deps
- * desde `projects/demo-v4/node_modules`, el único lugar donde existe el stack v4.
+ * desde `apps/demo-v4/node_modules`, el único lugar donde existe el stack v4.
  *
  * Uso:
  *   node scripts/build-lib-css.mjs                       # usa los globs del config
@@ -29,14 +29,14 @@ import config from './lib-css.config.mjs';
 
 const workspaceRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-// Resolvemos el stack v4 desde projects/demo-v4/node_modules (ver nota arriba).
-const v4Require = createRequire(resolve(workspaceRoot, 'projects/demo-v4/package.json'));
+// Resolvemos el stack v4 desde apps/demo-v4/node_modules (ver nota arriba).
+const v4Require = createRequire(resolve(workspaceRoot, 'apps/demo-v4/package.json'));
 try {
   v4Require.resolve('tailwindcss/package.json');
 } catch {
   console.error(
     '✗ The daisyUI 4 / Tailwind 3 stack for styles-v4.css is not installed.\n' +
-      '  It is installed into projects/demo-v4/node_modules by the root `npm install` (npm workspace): run `npm install`.',
+      '  It is installed into apps/demo-v4/node_modules by the root `npm install` (npm workspace): run `npm install`.',
   );
   process.exit(1);
 }

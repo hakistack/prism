@@ -1,5 +1,5 @@
 //! Runs the shared expression corpus that the TypeScript engine also runs
-//! (`projects/hakistack/formspec/conformance/expressions.json`). Any divergence between engines fails here or there.
+//! (`packages/formspec/conformance/expressions.json`). Any divergence between engines fails here or there.
 
 use std::cell::RefCell;
 use std::collections::{BTreeSet, HashSet};
@@ -36,7 +36,7 @@ impl Scope for TestScope<'_> {
 
 fn corpus() -> Value {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../projects/hakistack/formspec/conformance/expressions.json");
+        .join("../../../packages/formspec/conformance/expressions.json");
     let text =
         std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("read {}: {e}", path.display()));
     serde_json::from_str(&text).expect("corpus is valid JSON")

@@ -309,7 +309,7 @@ Each bullet is one focused commit.
 - `HK_HIERARCHY_LABELS` + `provideHkHierarchyLabels` with defaults: `expandNode`, `collapseNode`, `selectedNode`, `emptyHierarchy`.
 
 ### 11. Demo + tests
-- `projects/shared-demos/demos/hierarchy-demo.component.ts` with three tabs:
+- `apps/shared-demos/demos/hierarchy-demo.component.ts` with three tabs:
   - **Org chart** — default template, single root, three levels of employees. Canonical use case.
   - **Mixed types** — `type: 'person'` + `type: 'department'` showing per-type template projection.
   - **Non-org tree** — a product taxonomy or file-system fragment, demonstrating the API isn't org-specific.
@@ -370,8 +370,8 @@ Each bullet is one focused commit.
 - W3C ARIA Tree pattern — https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
 - Syncfusion Angular Org Chart (feature taxonomy) — https://www.syncfusion.com/angular-components/angular-diagram/organizational-chart
 - Syncfusion EJ2 org-chart auto-layout API — https://ej2.syncfusion.com/angular/documentation/diagram/automatic-layout/org-chart
-- Existing builder pattern — `projects/hakistack/ng-daisyui/src/lib/components/table/table.helpers.ts`
-- Existing theme-bridge pattern — `projects/hakistack/ng-daisyui/src/lib/components/notification/notification-item.component.ts`
-- Existing label-token pattern — `projects/hakistack/ng-daisyui/src/lib/components/command-palette/command-palette.labels.ts`
+- Existing builder pattern — `packages/ng-daisyui/src/lib/components/table/table.helpers.ts`
+- Existing theme-bridge pattern — `packages/ng-daisyui/src/lib/components/notification/notification-item.component.ts`
+- Existing label-token pattern — `packages/ng-daisyui/src/lib/components/command-palette/command-palette.labels.ts`
 - daisyUI `card` — https://daisyui.com/components/card/
 - CSS `@starting-style` — https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style

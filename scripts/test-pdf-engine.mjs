@@ -33,7 +33,7 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const lib = join(root, 'projects/hakistack/ng-daisyui/src/lib');
+const lib = join(root, 'packages/ng-daisyui/src/lib');
 const inputs = {
   glue: join(lib, 'wasm/pdf/pdf_engine.js'),
   engineWasm: join(lib, 'wasm/pdf/pdf_engine_bg.wasm'),

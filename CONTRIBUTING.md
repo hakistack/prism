@@ -17,6 +17,9 @@ committed.
 
 ## Commands
 
+The Solid kit follows the same names (`build:solid`, `test:solid`, `typecheck:solid`, `validate:solid`,
+`test:consumer:solid`); its toolchain is nested in `packages/solid-daisyui/node_modules`.
+
 Scripts are named `<verb>:<product>`; products are `ui` (@hakistack/ng-daisyui), `i18n` (@hakistack/i18n), `engine`
 (Rust/WASM) and `docs`. A verb without a product runs all of them.
 

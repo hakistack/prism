@@ -7,14 +7,14 @@
  * script reads the imports of every shipped source file (TypeScript's own pre-processor, so
  * comments and strings are ignored) and enforces:
  *
- *   Packages (projects/hakistack/*):
+ *   Packages (packages/*):
  *     1. Relative imports stay inside the package root (no reaching into another package or app).
  *     2. Every bare import is declared in the package's own package.json (dependencies,
  *        peerDependencies or optionalDependencies) — the monorepo's root node_modules hides
  *        missing declarations, a consumer's install does not.
  *     3. Node built-ins only in Node-run areas (cli/, schematics/), never in browser code.
- *     4. Never import from dist/, from a demo/docs app (`@shared-demos/*`) or through `projects/`.
- *   Apps (projects/demo, projects/demo-v4, projects/shared-demos):
+ *     4. Never import from dist/, from a demo/docs app (`@shared-demos/*`) or through a repo path.
+ *   Apps (apps/demo, apps/demo-v4, apps/shared-demos):
  *     5. Use a package only through its public entry (`@hakistack/<pkg>`), never by relative path
  *        into its sources or through `@hakistack/<pkg>/src/...`.
  *
@@ -29,18 +29,18 @@ import ts from 'typescript';
 import { packages } from './products.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const SOURCE_EXT = /\.(ts|mts|cts|js|mjs|cjs)$/;
-const SKIP_FILE = /\.(spec|test)\.[cm]?[jt]s$|\.d\.ts$/;
+const SOURCE_EXT = /\.(tsx?|jsx?|mts|cts|mjs|cjs)$/;
+const SKIP_FILE = /\.(spec|test)\.[cm]?[jt]sx?$|\.d\.ts$/;
 const SKIP_DIR = new Set(['node_modules', 'dist', 'out-tsc', '.angular']);
 const NODE_AREAS = new Set(['cli', 'schematics']);
 const BUILTINS = new Set(builtinModules.flatMap((m) => [m, `node:${m}`]));
-const APPS = ['projects/demo/src', 'projects/demo-v4/src', 'projects/shared-demos'];
+const APPS = ['apps/demo/src', 'apps/demo-v4/src', 'apps/shared-demos'];
 /**
  * Vendored, generated third-party code that is bundled by its own step, not by ng-packagr:
  * the emscripten PDFium module keeps runtime-guarded Node branches; esbuild inlines it into the
  * PDFium worker (scripts/build-pdfium-worker.mjs).
  */
-const VENDORED = ['projects/hakistack/ng-daisyui/src/lib/components/pdf-viewer/engine/pdfium/'];
+const VENDORED = ['packages/ng-daisyui/src/lib/components/pdf-viewer/engine/pdfium/'];
 /** Apps may read a package's text files (the docs site renders the CHANGELOG); code goes through the entry point. */
 const ASSET_IMPORT = /\.(md|txt)$/;
 
@@ -102,7 +102,7 @@ for (const pkg of packages) {
           }
           continue;
         }
-        if (/(^|\/)dist\//.test(spec) || spec.includes('projects/') || spec.startsWith('@shared-demos')) {
+        if (/(^|\/)dist\//.test(spec) || /(^|\/)(packages|apps)\//.test(spec) || spec.startsWith('@shared-demos')) {
           report(file, line, 'forbidden-source', `"${spec}" points at build output, an app or a repo path`);
           continue;
         }

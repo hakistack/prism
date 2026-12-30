@@ -13,7 +13,7 @@
  *                       `<hk-document-viewer>`.
  *
  * Each bundle is wasm-packed, copied to its own subfolder under
- * `projects/hakistack/ng-daisyui/src/lib/wasm/`, and emitted alongside a
+ * `packages/ng-daisyui/src/lib/wasm/`, and emitted alongside a
  * `*_glue.ts` + `*_inline.ts` pair so ng-packagr bundles both into the FESM.
  * The dynamic-import in each loader gives bundlers a tree-shaking seam, so
  * apps that don't touch a particular bundle don't pay for its base64.
@@ -67,7 +67,7 @@ function buildBundle({ cratePath, pkgDirName, bundleName, libSubdir, publicTarge
     { stdio: 'inherit', cwd: ENGINE },
   );
 
-  const libTarget = resolve(ROOT, 'projects/hakistack/ng-daisyui/src/lib/wasm', libSubdir);
+  const libTarget = resolve(ROOT, 'packages/ng-daisyui/src/lib/wasm', libSubdir);
 
   // Lib copy: replace the whole folder so stale files don't linger.
   if (existsSync(libTarget)) rmSync(libTarget, { recursive: true, force: true });
@@ -130,8 +130,8 @@ buildBundle({
   bundleName:    'engine_wasm',
   libSubdir:     '.',
   publicTargets: [
-    resolve(ROOT, 'projects/demo/public'),
-    resolve(ROOT, 'projects/demo-v4/public'),
+    resolve(ROOT, 'apps/demo/public'),
+    resolve(ROOT, 'apps/demo-v4/public'),
   ],
 });
 
@@ -142,8 +142,8 @@ buildBundle({
   bundleName:    'document_wasm',
   libSubdir:     'document',
   publicTargets: [
-    resolve(ROOT, 'projects/demo/public'),
-    resolve(ROOT, 'projects/demo-v4/public'),
+    resolve(ROOT, 'apps/demo/public'),
+    resolve(ROOT, 'apps/demo-v4/public'),
   ],
 });
 
@@ -154,15 +154,15 @@ buildBundle({
   bundleName:    'image_wasm',
   libSubdir:     'image',
   publicTargets: [
-    resolve(ROOT, 'projects/demo/public'),
-    resolve(ROOT, 'projects/demo-v4/public'),
+    resolve(ROOT, 'apps/demo/public'),
+    resolve(ROOT, 'apps/demo-v4/public'),
   ],
 });
 
 // ─── pdf_engine bundle (pdfium-render bindings — the PDFium PDF engine) ──────
 // This emits the *bindings* glue only; the actual PDFium engine ships as a
 // separate vendored `pdfium.wasm` loaded at runtime (paulocoutinhox/pdfium-lib,
-// growable heap). See PDFIUM_ENGINE.md. Built by the pipeline now; the loader/
+// growable heap). See docs/architecture/rust-engine/pdfium.md. Built by the pipeline now; the loader/
 // worker that import it land in Phase 1 (until then it's tree-shaken out).
 buildBundle({
   cratePath:     'crates/pdf-engine',
@@ -170,7 +170,7 @@ buildBundle({
   bundleName:    'pdf_engine',
   libSubdir:     'pdf',
   publicTargets: [
-    resolve(ROOT, 'projects/demo/public'),
-    resolve(ROOT, 'projects/demo-v4/public'),
+    resolve(ROOT, 'apps/demo/public'),
+    resolve(ROOT, 'apps/demo-v4/public'),
   ],
 });

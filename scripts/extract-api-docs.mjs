@@ -4,10 +4,10 @@
  *
  * Every symbol exported from a package's entry point(s) is classified with
  * the TypeScript type checker (see scripts/docs/api-extractor.mjs) and written to
- *   - projects/shared-demos/platform/api/api-manifest.generated.ts                   (@hakistack/ng-daisyui)
- *   - projects/shared-demos/platform/api/api-manifest.i18n.generated.ts              (@hakistack/i18n)
- *   - projects/shared-demos/platform/api/api-manifest.formspec.generated.ts          (@hakistack/formspec)
- *   - projects/shared-demos/platform/api/api-manifest.formspec-angular.generated.ts  (@hakistack/formspec-angular)
+ *   - apps/shared-demos/platform/api/api-manifest.generated.ts                   (@hakistack/ng-daisyui)
+ *   - apps/shared-demos/platform/api/api-manifest.i18n.generated.ts              (@hakistack/i18n)
+ *   - apps/shared-demos/platform/api/api-manifest.formspec.generated.ts          (@hakistack/formspec)
+ *   - apps/shared-demos/platform/api/api-manifest.formspec-angular.generated.ts  (@hakistack/formspec-angular)
  *
  * The manifests are lazy-loaded by the docs app (API reference pages, per-page
  * API tabs, search), so their size does not affect the initial bundle.
@@ -38,32 +38,32 @@ for (const id of only) {
 const MANIFESTS = [
   {
     pkg: 'ui',
-    output: 'projects/shared-demos/platform/api/api-manifest.generated.ts',
-    source: 'projects/hakistack/ng-daisyui/src/public-api.ts',
+    output: 'apps/shared-demos/platform/api/api-manifest.generated.ts',
+    source: 'packages/ng-daisyui/src/public-api.ts',
     label: "the library's",
     typeName: 'ApiSymbolName',
     constName: 'API_SYMBOLS',
   },
   {
     pkg: 'i18n',
-    output: 'projects/shared-demos/platform/api/api-manifest.i18n.generated.ts',
-    source: 'projects/hakistack/i18n/src/public-api.ts',
+    output: 'apps/shared-demos/platform/api/api-manifest.i18n.generated.ts',
+    source: 'packages/i18n/src/public-api.ts',
     label: '@hakistack/i18n',
     typeName: 'I18nApiSymbolName',
     constName: 'I18N_API_SYMBOLS',
   },
   {
     pkg: 'formspec',
-    output: 'projects/shared-demos/platform/api/api-manifest.formspec.generated.ts',
-    source: 'projects/hakistack/formspec/src/index.ts',
+    output: 'apps/shared-demos/platform/api/api-manifest.formspec.generated.ts',
+    source: 'packages/formspec/src/index.ts',
     label: '@hakistack/formspec',
     typeName: 'FormspecApiSymbolName',
     constName: 'FORMSPEC_API_SYMBOLS',
   },
   {
     pkg: 'formspec-angular',
-    output: 'projects/shared-demos/platform/api/api-manifest.formspec-angular.generated.ts',
-    source: 'projects/hakistack/formspec-angular/{src,forms/src,daisyui/src,builder/src}/public-api.ts',
+    output: 'apps/shared-demos/platform/api/api-manifest.formspec-angular.generated.ts',
+    source: 'packages/formspec-angular/{src,forms/src,daisyui/src,builder/src}/public-api.ts',
     label: '@hakistack/formspec-angular',
     typeName: 'FormspecAngularApiSymbolName',
     constName: 'FORMSPEC_ANGULAR_API_SYMBOLS',

@@ -25,7 +25,7 @@ export default {
    * necesarias. Anteponerlo hace que `styles-v4.css` sea un único archivo
    * autocontenido → el consumidor hace un solo `@import`.
    */
-  prepend: ['projects/hakistack/ng-daisyui/themes/daisyui-v4.css'],
+  prepend: ['packages/ng-daisyui/themes/daisyui-v4.css'],
 
   /**
    * Temas: solo hacen que daisyUI registre los nombres de color (`primary`…) para

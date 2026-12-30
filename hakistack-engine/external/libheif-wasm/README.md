@@ -101,7 +101,7 @@ High-level stages:
    `libheif-bridge` crate — links against the two `.a` files via
    `build.rs` link directives. Output: `libheif_wasm.{js,wasm}`.
 5. **Copy artifacts** into
-   `projects/hakistack/ng-daisyui/src/lib/wasm/libheif/` and emit the
+   `packages/ng-daisyui/src/lib/wasm/libheif/` and emit the
    `*_glue.ts` + `*_inline.ts` TS shims so the Angular library
    inline-bundles them into the FESM (no public/ copy required at
    runtime).
@@ -152,7 +152,7 @@ hakistack-engine/external/libheif-wasm/
     ├── libde265-1.0.15/
     └── libheif-1.18.2/
 
-projects/hakistack/ng-daisyui/src/lib/wasm/libheif/
+packages/ng-daisyui/src/lib/wasm/libheif/
 ├── libheif_wasm.js          ← Emscripten ES6 module factory (raw)
 ├── libheif_wasm_bg.wasm     ← the WASM binary (raw)
 ├── libheif_wasm_glue.ts     ← @ts-nocheck shim of the .js, bundled into FESM

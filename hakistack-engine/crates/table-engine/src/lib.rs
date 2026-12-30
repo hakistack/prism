@@ -1,6 +1,6 @@
 //! Table data pipeline kernels.
 //!
-//! See `projects/hakistack/ng-daisyui/src/lib/components/table/RUST_ENGINE.md`
+//! See `docs/architecture/rust-engine/table.md`
 //! for the full design. Module status:
 //!
 //! - **Phase 2** ✓ `dataset`, `filter`

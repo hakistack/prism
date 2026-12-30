@@ -2,7 +2,7 @@
 //!
 //! Strings cross the boundary as JSON. `WasmDocument` keeps data resident in WASM memory so repeated evaluations
 //! pay only for compute; `evaluate_rows_json` pays for serialization on every call. The benchmark in
-//! `projects/hakistack/formspec/bench/wasm-vs-ts.mjs` measures both against the TypeScript engine.
+//! `packages/formspec/bench/wasm-vs-ts.mjs` measures both against the TypeScript engine.
 
 use std::cell::RefCell;
 use std::collections::HashSet;

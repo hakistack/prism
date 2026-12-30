@@ -33,7 +33,7 @@ referencia de Docsy hace en la práctica:
 
 ## B. Auditoría
 
-Rutas relativas a `projects/hakistack/ng-daisyui/src/lib/components/`. Esfuerzo S/M/L. «API» = rompe API pública o temas.
+Rutas relativas a `packages/ng-daisyui/src/lib/components/`. Esfuerzo S/M/L. «API» = rompe API pública o temas.
 Los componentes de `pdf-viewer/ui/*` no se exportan en `public-api.ts`, así que cambiar su marcado no rompe API.
 
 ### B.1 `hk-pdf-viewer`
@@ -301,7 +301,7 @@ Hoy los renderers no exponen nada: ni páginas, ni navegación, ni zoom, ni meta
 | W4 | (Opcional) pasar el visor clásico y otros componentes a «Mesa» con la tabla de §B | Bajo por partes |
 
 La fase 8 del refactor del PDF (redacción) queda en pausa hasta terminar W2.
-El `REFACTOR_PLAN.md` (§6, ~721-741) prescribe `ring-primary`, `badge-soft`, `tabs-box` y más `--hk-pdf-*`, lo que
+El [`pdf-viewer-refactor.md`](pdf-viewer-refactor.md) (§6, ~721-741) prescribe `ring-primary`, `badge-soft`, `tabs-box` y más `--hk-pdf-*`, lo que
 contradice «Mesa». Se reconcilia en W1.
 
 ---

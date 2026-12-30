@@ -10,7 +10,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = resolve(ROOT, 'projects/hakistack/formspec');
+const SRC = resolve(ROOT, 'packages/formspec');
 const OUT = resolve(ROOT, 'dist/hakistack/formspec');
 
 rmSync(OUT, { recursive: true, force: true });

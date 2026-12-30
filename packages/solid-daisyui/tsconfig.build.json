@@ -1,0 +1,12 @@
+{
+  // Emits the `solid` export condition: JSX source + declarations (the consuming app compiles the JSX).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "../../dist/hakistack/solid-daisyui/source"
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
+}

@@ -8,6 +8,6 @@ export default defineConfig({
   test: {
     name: 'formspec',
     environment: 'node',
-    include: ['projects/hakistack/formspec/{src,conformance,examples}/**/*.spec.ts'],
+    include: ['packages/formspec/{src,conformance,examples}/**/*.spec.ts'],
   },
 });
